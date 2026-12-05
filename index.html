@@ -146,7 +146,6 @@
       margin-bottom: 20px;
     }
 
-    /* تەلەپپۇز ئاۋازى كۇنۇپكىسى ئۇسلۇبى */
     .speak-btn {
       background: var(--primary);
       color: white;
@@ -184,40 +183,49 @@
     </header>
 
     <div class="status-box" id="status-box">
-      Muallim دېتالىغا خۇش كەلدىڭىز! تىل تاللاڭ ۋە سۆزلۈك ئۆگىنىشنى باشلاڭ.
+      4-قەدەم: «باشلانغۇچ سالاملىشىش» دەرسى قوشۇلدى. تىل تاللاپ سىناپ بېقىڭ.
     </div>
 
     <div class="grid">
       <!-- سۆزلۈك ئۆگىنىش بۆلىكى -->
       <div class="card">
         <h2 id="c1-title">سۆزلۈك ئۆگىنىش</h2>
-        
-        <!-- سۆز كارتىسى (ئالما) -->
         <div style="background: var(--bg); border-radius: 12px; padding: 16px; margin-top: 10px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-            <span style="font-size: 1.2rem; font-weight: 700; color: var(--text);" id="word-ug">ئالما</span>
+            <span style="font-size: 1.1rem; font-weight: 600; color: var(--text);" id="word-ug">ئالما</span>
             <button class="speak-btn" onclick="playWord('apple')" aria-label="تەلەپپۇزنى ئاڭلاش">🔊</button>
           </div>
-          <div style="font-size: 1rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px;">
+          <div style="font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px;">
             <p><strong id="lang-ar-label">ئەرەبچە:</strong> <span id="word-ar">تُفَّاحَة</span></p>
             <p><strong id="lang-en-label">ئىنگلىزچە:</strong> <span id="word-en">Apple</span></p>
           </div>
         </div>
-        
         <span class="badge" id="c1-badge">داۋاملىق قوشۇلىدۇ...</span>
       </div>
 
-      <!-- دەرسلەر بۆلىكى (كېيىنكى قەدەمدە تولۇقلىنىدۇ) -->
+      <!-- دەرسلەر بۆلىكى -->
       <div class="card">
         <h2 id="c2-title">دەرسلەر ۋە مەشىقلەر</h2>
-        <p id="c2-desc">كۈندىلىك ئىبارىلەر، سىناقلار ۋە ئۆگىنىش نەتىجىسىنى ساقلاش سىستېمىسى.</p>
-        <span class="badge" id="c2-badge">كېيىنكى باسقۇچلار</span>
+        
+        <!-- يېڭى قوشۇلغان دەرس -->
+        <div style="margin-top: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--border);">
+            <div style="background: var(--accent); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+            <div>
+              <div style="font-weight: 600; color: var(--text);" id="lesson1-title">باشلانغۇچ سالاملىشىش</div>
+              <div style="font-size: 0.9rem; color: var(--muted);" id="lesson1-desc">«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.</div>
+            </div>
+            <a href="#" style="margin-right: auto; background: var(--primary); color: white; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem;" id="lesson1-btn">باشلاش</a>
+          </div>
+          <!-- كېيىنكى دەرسلەرنى بۇ يەرگە قوشىمىز -->
+        </div>
+        
+        <span class="badge" id="c2-badge">داۋاملىق قوشۇلىدۇ...</span>
       </div>
     </div>
   </div>
 
   <script>
-    // تىل تاللاش تېكىستلىرى
     const uiText = {
       ug: {
         dir: "rtl",
@@ -230,9 +238,11 @@
         langEnLabel: "ئىنگلىزچە:",
         c1Badge: "داۋاملىق قوشۇلىدۇ...",
         c2Title: "دەرسلەر ۋە مەشىقلەر",
-        c2Desc: "كۈندىلىك ئىبارىلەر، سىناقلار ۋە ئۆگىنىش نەتىجىسىنى ساقلاش سىستېمىسى.",
-        c2Badge: "كېيىنكى باسقۇچلار",
-        status: "Muallim دېتالىغا خۇش كەلدىڭىز! تىل تاللاڭ ۋە سۆزلۈك ئۆگىنىشنى باشلاڭ."
+        c2Badge: "داۋاملىق قوشۇلىدۇ...",
+        lesson1Title: "باشلانغۇچ سالاملىشىش",
+        lesson1Desc: "«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.",
+        lesson1Btn: "باشلاش",
+        status: "4-قەدەم: «باشلانغۇچ سالاملىشىش» دەرسى قوشۇلدى. تىل تاللاپ سىناپ بېقىڭ."
       },
       ar: {
         dir: "rtl",
@@ -245,9 +255,11 @@
         langEnLabel: "اللغة الإنجليزية:",
         c1Badge: "يُضاف المزيد...",
         c2Title: "الدروس والتمارين",
-        c2Desc: "عبارات يومية واختبارات ونظام لحفظ تقدم التعلّم.",
         c2Badge: "الخطوات القادمة",
-        status: "أهلاً بكم في تطبيق معلّم! اختر لغة وابدأ في تعلّم المفردات."
+        lesson1Title: "التحيات الأساسية",
+        lesson1Desc: "تعلّم كلمات مثل \"مرحباً\".",
+        lesson1Btn: "ابدأ",
+        status: "تمت إضافة الخطوة 4: التحيات الأساسية. اختر لغة للتجربة."
       },
       en: {
         dir: "ltr",
@@ -260,25 +272,22 @@
         langEnLabel: "English:",
         c1Badge: "More to come...",
         c2Title: "Lessons & Practice",
-        c2Desc: "Daily phrases, quizzes, and learning progress saving.",
         c2Badge: "Upcoming Steps",
-        status: "Welcome to Muallim! Select a language and start learning vocabulary."
+        lesson1Title: "Basic Greetings",
+        lesson1Desc: "Learn words like \"Hello\".",
+        lesson1Btn: "Start",
+        status: "Step 4 complete: Basic Greetings. Select a language to test."
       }
     };
 
-    // تەلەپپۇز ئاۋازىنى قوزغىتىش فۇنكسىيەسى
     function playWord(word) {
       let textToSpeak = "";
       let lang = "";
-
       if (word === 'apple') {
-        textToSpeak = "Apple"; // ئاۋاز چىقىرىلىدىغان سۆز (ئىنگلىزچە)
+        textToSpeak = "Apple";
         lang = "en-US";
       }
-      // كېيىنكى سۆزلەرنى بۇ يەرگە قوشىمىز
-
       if (textToSpeak !== "") {
-        // ئەگەر بۇرۇنقى ئاۋاز بولسا توختىتىش
         speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(textToSpeak);
         utterance.lang = lang;
@@ -286,15 +295,12 @@
       }
     }
 
-    // تىل ئالماشتۇرۇش فۇنكسىيەسى
     function setLang(code) {
       const t = uiText[code];
       if (!t) return;
       document.documentElement.lang = t.lang;
       document.documentElement.dir = t.dir;
       document.title = t.title;
-
-      // تېكىستلەرنى ئۆزگەرتىش
       document.getElementById("hero-title").textContent = t.heroTitle;
       document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
       document.getElementById("status-box").textContent = t.status;
@@ -303,10 +309,10 @@
       document.getElementById("lang-en-label").textContent = t.langEnLabel;
       document.getElementById("c1-badge").textContent = t.c1Badge;
       document.getElementById("c2-title").textContent = t.c2Title;
-      document.getElementById("c2-desc").textContent = t.c2Desc;
       document.getElementById("c2-badge").textContent = t.c2Badge;
-
-      // كۇنۇپكا ئۇسلۇبىنى ئۆزگەرتىش (ئاكتىپلاش)
+      document.getElementById("lesson1-title").textContent = t.lesson1Title;
+      document.getElementById("lesson1-desc").textContent = t.lesson1Desc;
+      document.getElementById("lesson1-btn").textContent = t.lesson1Btn;
       document.getElementById("btn-ug").classList.toggle("active", code === "ug");
       document.getElementById("btn-ar").classList.toggle("active", code === "ar");
       document.getElementById("btn-en").classList.toggle("active", code === "en");
