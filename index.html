@@ -1,131 +1,252 @@
-
 <!DOCTYPE html>
 <html lang="ug" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مُعَلِّم | Muallim</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#18243a}
-header{background:#172d50;color:white;padding:28px 20px;border-radius:0 0 25px 25px}
-.logo{font-size:30px;font-weight:bold}
-header p{color:#d6e2f4}
-main{padding:20px;max-width:650px;margin:auto}
-h2{font-size:21px}
-.card{background:white;padding:18px;margin:13px 0;border-radius:16px;box-shadow:0 3px 12px #0000000c}
-button,select{border:0;border-radius:12px;padding:13px;font-size:16px}
-button{background:#2458a5;color:white;cursor:pointer}
-select{background:#edf1f8;width:100%;margin:8px 0}
-.languages{display:flex;gap:10px}
-.languages button{flex:1}
-.word{font-size:25px;font-weight:bold;margin:12px 0}
-.small{color:#69758a}
-#lesson{display:none}
-#lesson button{margin:5px}
-footer{text-align:center;padding:25px;color:#788398}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معلّم | Muallim</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #fff;
+    }
+
+    .hero-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      opacity: 0.94;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">مُعَلِّم 📚</div>
-<p>تىل ئۆگىنىشنى بۈگۈن باشلا!</p>
-</header>
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <div class="brand">معلّم | Muallim</div>
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('ug')" id="btn-ug">ئۇيغۇرچە</button>
+          <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
+          <button class="lang-btn" onclick="setLang('en')" id="btn-en">English</button>
+        </div>
+      </div>
+      <div class="hero-title" id="hero-title">ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى</div>
+      <div class="hero-subtitle" id="hero-subtitle">سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.</div>
+    </header>
 
-<main>
-<div class="card">
-<h2>ئۆگەنمەكچى بولغان تىلنى تاللا</h2>
-<div class="languages">
-<button onclick="choose('ar')">ئەرەبچە 🇸🇦</button>
-<button onclick="choose('en')">ئىنگلىزچە 🇬🇧</button>
-</div>
-<p class="small" id="selected">تىل تاللىمىدىڭىز</p>
-</div>
+    <div class="grid">
+      <div class="card">
+        <h2 id="c1-title">سۆزلۈك ئۆگىنىش</h2>
+        <p id="c1-desc">ئۇيغۇرچە، ئەرەبچە ۋە ئىنگلىزچە سۆزلەرنى تەرجىمىسى بىلەن ئۆگىنىش بۆلىكى.</p>
+        <span class="badge" id="c1-badge">3-قەدەمدە تولۇقلىنىدۇ</span>
+      </div>
 
-<div class="card">
-<h2>سەۋىيەڭىزنى تاللاڭ</h2>
-<select id="level">
-<option value="beginner">باشلانغۇچ</option>
-<option value="intermediate">ئوتتۇرا</option>
-<option value="advanced">يۇقىرى</option>
-</select>
-<button style="width:100%" onclick="start()">دەرسنى باشلاش ←</button>
-</div>
+      <div class="card">
+        <h2 id="c2-title">دەرسلەر ۋە مەشىقلەر</h2>
+        <p id="c2-desc">كۈندىلىك ئىبارىلەر، سىناقلار ۋە ئۆگىنىش نەتىجىسىنى ساقلاش سىستېمىسى.</p>
+        <span class="badge" id="c2-badge">كېيىنكى باسقۇچلار</span>
+      </div>
+    </div>
 
-<div class="card" id="lesson">
-<h2 id="lessonTitle">بىرىنچى دەرس</h2>
-<p class="small">سۆزنى ئۆگىنىڭ ۋە تەلەپپۇزىنى ئاڭلاڭ</p>
-<div class="word" id="word"></div>
-<p id="translation"></p>
-<button onclick="speak()">🔊 ئاۋازنى ئاڭلاش</button>
-<button onclick="next()">كېيىنكى سۆز ←</button>
-</div>
+    <div class="status-box" id="status-box">
+      2-قەدەم تاماملاندى: زامانىۋى كۆرۈنمە يۈزى ۋە تىل تاللاش ئاساسى قوشۇلدى.
+    </div>
+  </div>
 
-<div class="card">
-<h2>📖 مۇعَلِّم نىڭ مەقسىتى</h2>
-<p>ئەرەبچە ۋە ئىنگلىزچىنى ئۇيغۇرچە چۈشەندۈرۈش ئارقىلىق ئاسان ئۆگىنىش.</p>
-<p class="small">دەرسلەر سەۋىيەڭىزگە ماس ھالدا تاللىنىدۇ.</p>
-</div>
-</main>
+  <script>
+    const uiText = {
+      ug: {
+        dir: "rtl",
+        lang: "ug",
+        title: "معلّم | Muallim",
+        heroTitle: "ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى",
+        heroSubtitle: "سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.",
+        c1Title: "سۆزلۈك ئۆگىنىش",
+        c1Desc: "ئۇيغۇرچە، ئەرەبچە ۋە ئىنگلىزچە سۆزلەرنى تەرجىمىسى بىلەن ئۆگىنىش بۆلىكى.",
+        c1Badge: "3-قەدەمدە تولۇقلىنىدۇ",
+        c2Title: "دەرسلەر ۋە مەشىقلەر",
+        c2Desc: "كۈندىلىك ئىبارىلەر، سىناقلار ۋە ئۆگىنىش نەتىجىسىنى ساقلاش سىستېمىسى.",
+        c2Badge: "كېيىنكى باسقۇچلار",
+        status: "2-قەدەم تاماملاندى: زامانىۋى كۆرۈنمە يۈزى ۋە تىل تاللاش ئاساسى قوشۇلدى."
+      },
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        title: "معلّم | Muallim",
+        heroTitle: "منصة تعليم العربية والإنجليزية للناطقين بالأويغورية",
+        heroSubtitle: "حفظ المفردات وتدريب النطق والدروس في مكان واحد — قيد التطوير خطوة بخطوة.",
+        c1Title: "تعلّم المفردات",
+        c1Desc: "قسم لتعلّم الكلمات الأويغورية والعربية والإنجليزية مع الترجمة.",
+        c1Badge: "يُضاف في الخطوة 3",
+        c2Title: "الدروس والتمارين",
+        c2Desc: "عبارات يومية واختبارات ونظام لحفظ تقدم التعلّم.",
+        c2Badge: "الخطوات القادمة",
+        status: "اكتملت الخطوة 2: تمت إضافة الواجهة الحديثة وأسس اختيار اللغة."
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        title: "Muallim | معلّم",
+        heroTitle: "Arabic & English Learning Platform for Uyghur Speakers",
+        heroSubtitle: "Vocabulary memorization, pronunciation practice, and lessons in one place — built step by step.",
+        c1Title: "Vocabulary Learning",
+        c1Desc: "Learn Uyghur, Arabic, and English words with translations.",
+        c1Badge: "Added in Step 3",
+        c2Title: "Lessons & Practice",
+        c2Desc: "Daily phrases, quizzes, and learning progress saving.",
+        c2Badge: "Upcoming Steps",
+        status: "Step 2 complete: Modern UI and language switcher foundation added."
+      }
+    };
 
-<footer>مُعَلِّم © 2026 · تىل ئۆگىنىش سۇپىسى</footer>
+    function setLang(code) {
+      const t = uiText[code];
+      if (!t) return;
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
 
-<script>
-let language='ar';
-let index=0;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("c1-title").textContent = t.c1Title;
+      document.getElementById("c1-desc").textContent = t.c1Desc;
+      document.getElementById("c1-badge").textContent = t.c1Badge;
+      document.getElementById("c2-title").textContent = t.c2Title;
+      document.getElementById("c2-desc").textContent = t.c2Desc;
+      document.getElementById("c2-badge").textContent = t.c2Badge;
+      document.getElementById("status-box").textContent = t.status;
 
-const lessons={
-ar:[
-['مَرْحَبًا','سالام','مرحبا'],
-['شُكْرًا','رەھمەت','شكرا'],
-['كِتَاب','كىتاب','كتاب'],
-['مَاء','سۇ','ماء'],
-['بَيْت','ئۆي','بيت']
-],
-en:[
-['Hello','سالام','Hello'],
-['Thank you','رەھمەت','Thank you'],
-['Book','كىتاب','Book'],
-['Water','سۇ','Water'],
-['House','ئۆي','House']
-]
-};
-
-function choose(lang){
-language=lang;
-index=0;
-document.getElementById('selected').textContent=
-lang==='ar'?'تاللانغان تىل: فۇسھە ئەرەبچە':'تاللانغان تىل: ئىنگلىزچە';
-}
-
-function start(){
-document.getElementById('lesson').style.display='block';
-index=0;
-show();
-document.getElementById('lesson').scrollIntoView({behavior:'smooth'});
-}
-
-function show(){
-let item=lessons[language][index];
-document.getElementById('lessonTitle').textContent=
-'دەرس '+(index+1);
-document.getElementById('word').textContent=item[0];
-document.getElementById('translation').textContent=
-'ئۇيغۇرچە مەنىسى: '+item[1];
-}
-
-function next(){
-index=(index+1)%lessons[language].length;
-show();
-}
-
-function speak(){
-let item=lessons[language][index];
-let speech=new SpeechSynthesisUtterance(item[2]);
-speech.lang=language==='ar'?'ar-SA':'en-US';
-speechSynthesis.speak(speech);
-}
-</script>
+      document.getElementById("btn-ug").classList.toggle("active", code === "ug");
+      document.getElementById("btn-ar").classList.toggle("active", code === "ar");
+      document.getElementById("btn-en").classList.toggle("active", code === "en");
+    }
+  </script>
 </body>
 </html>
-
