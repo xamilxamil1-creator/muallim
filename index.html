@@ -58,6 +58,13 @@
     .close-modal { color: var(--muted); float: left; font-size: 28px; font-weight: bold; cursor: pointer; margin-top: -10px; }
     .close-modal:hover, .close-modal:focus { color: var(--text); text-decoration: none; cursor: pointer; }
     .phrase-item { background: var(--bg); border-radius: 12px; padding: 16px; margin-bottom: 12px; border-right: 4px solid var(--accent); }
+
+    /* دەرس تىزىملىكىدىكى ھالەت بەلگىلىرى */
+    .lesson-card { display: flex; align-items: center; gap: 10px; background: #f8fafc; border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--border); transition: all 0.3s; }
+    .lesson-card.completed { border-right: 4px solid var(--primary); background: #f0fdf4; }
+    .status-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; transition: all 0.3s; }
+    .lesson-card:not(.completed) .status-icon { background: var(--accent); color: white; }
+    .lesson-card.completed .status-icon { background: var(--primary); color: white; }
   </style>
 </head>
 <body>
@@ -76,7 +83,7 @@
     </header>
 
     <div class="status-box" id="status-box">
-      6-قەدەم، 1-قىسىم: دەرس كۆزنىكىنى يېڭىلاش تاماملاندى.
+      6-قەدەم، 2-قىسىم: ئۆگىنىش نەتىجىسىنى ساقلاش قوشۇلدى. دەرسنى تاماملاپ بېقىڭ.
     </div>
 
     <div class="grid">
@@ -98,8 +105,9 @@
       <div class="card">
         <h2 id="c2-title">دەرسلەر ۋە مەشىقلەر</h2>
         <div style="margin-top: 12px;">
-          <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--border);">
-            <div style="background: var(--accent); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+          <!-- يېڭىلانغان دەرس كارتىسى (نەتىجە ھالىتى بىلەن) -->
+          <div id="lesson1-card" class="lesson-card">
+            <div class="status-icon">1</div>
             <div>
               <div style="font-weight: 600; color: var(--text);" id="lesson1-title">باشلانغۇچ سالاملىشىش</div>
               <div style="font-size: 0.9rem; color: var(--muted);" id="lesson1-desc">«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.</div>
@@ -120,15 +128,19 @@
       <div id="modal-body">
         <!-- بۇ يەرگە JavaScript ئارقىلىق مەزمۇن قوشۇلىدۇ -->
       </div>
+      <!-- دەرسنى تاماملاش كۇنۇپكىسى -->
+      <div style="margin-top: 24px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px;">
+        <button onclick="markLessonCompleted('greetings')" id="complete-btn" style="background: var(--accent); color: white; padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; transition: background 0.3s;">دەرسنى تاماملىدىم ✔️</button>
+      </div>
     </div>
   </div>
 
   <script>
     // تىل تاللاش تېكىستلىرى
     const uiText = {
-      ug: { dir: "rtl", lang: "ug", title: "معلّم | Muallim", heroTitle: "ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى", heroSubtitle: "سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.", c1Title: "سۆزلۈك ئۆگىنىش", langArLabel: "ئەرەبچە:", langEnLabel: "ئىنگلىزچە:", c1Badge: "داۋاملىق قوشۇلىدۇ...", c2Title: "دەرسلەر ۋە مەشىقلەر", c2Badge: "داۋاملىق قوشۇلىدۇ...", lesson1Title: "باشلانغۇچ سالاملىشىش", lesson1Desc: "«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.", lesson1Btn: "باشلاش", status: "6-قەدەم، 1-قىسىم: دەرس كۆزنىكىنى يېڭىلاش تاماملاندى." },
-      ar: { dir: "rtl", lang: "ar", title: "معلّم | Muallim", heroTitle: "منصة تعليم العربية والإنجليزية للناطقين بالأويغورية", heroSubtitle: "حفظ المفردات وتدريب النطق والدروس في مكان واحد — قيد التطوير خطوة بخطوة.", c1Title: "تعلّم المفردات", langArLabel: "اللغة العربية:", langEnLabel: "اللغة الإنجليزية:", c1Badge: "يُضاف المزيد...", c2Title: "الدروس والتمارين", c2Badge: "الخطوات القادمة", lesson1Title: "التحيات الأساسية", lesson1Desc: "تعلّم كلمات مثل \"مرحباً\".", lesson1Btn: "ابدأ", status: "اكتملت الخطوة 6، الجزء 1: تم تحديث نافذة الدروس." },
-      en: { dir: "ltr", lang: "en", title: "Muallim | معلّم", heroTitle: "Arabic & English Learning Platform for Uyghur Speakers", heroSubtitle: "Vocabulary memorization, pronunciation practice, and lessons in one place — built step by step.", c1Title: "Vocabulary Learning", langArLabel: "Arabic:", langEnLabel: "English:", c1Badge: "More to come...", c2Title: "Lessons & Practice", c2Badge: "Upcoming Steps", lesson1Title: "Basic Greetings", lesson1Desc: "Learn words like \"Hello\".", lesson1Btn: "Start", status: "Step 6, Part 1 complete: Lesson modal updated." }
+      ug: { dir: "rtl", lang: "ug", title: "معلّم | Muallim", heroTitle: "ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى", heroSubtitle: "سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.", c1Title: "سۆزلۈك ئۆگىنىش", langArLabel: "ئەرەبچە:", langEnLabel: "ئىنگلىزچە:", c1Badge: "داۋاملىق قوشۇلىدۇ...", c2Title: "دەرسلەر ۋە مەشىقلەر", c2Badge: "داۋاملىق قوشۇلىدۇ...", lesson1Title: "باشلانغۇچ سالاملىشىش", lesson1Desc: "«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.", lesson1Btn: "باشلاش", completeBtn: "دەرسنى تاماملىدىم ✔️", status: "6-قەدەم، 2-قىسىم: ئۆگىنىش نەتىجىسىنى ساقلاش قوشۇلدى. دەرسنى تاماملاپ بېقىڭ." },
+      ar: { dir: "rtl", lang: "ar", title: "معلّم | Muallim", heroTitle: "منصة تعليم العربية والإنجليزية للناطقين بالأويغورية", heroSubtitle: "حفظ المفردات وتدريب النطق والدروس في مكان واحد — قيد التطوير خطوة بخطوة.", c1Title: "تعلّم المفردات", langArLabel: "اللغة العربية:", langEnLabel: "اللغة الإنجليزية:", c1Badge: "يُضاف المزيد...", c2Title: "الدروس والتمارين", c2Badge: "الخطوات القادمة", lesson1Title: "التحيات الأساسية", lesson1Desc: "تعلّم كلمات مثل \"مرحباً\".", lesson1Btn: "ابدأ", completeBtn: "لقد أتممت الدرس ✔️", status: "اكتملت الخطوة 6، الجزء 2: تم حفظ تقدم التعلّم." },
+      en: { dir: "ltr", lang: "en", title: "Muallim | معلّم", heroTitle: "Arabic & English Learning Platform for Uyghur Speakers", heroSubtitle: "Vocabulary memorization, pronunciation practice, and lessons in one place — built step by step.", c1Title: "Vocabulary Learning", langArLabel: "Arabic:", langEnLabel: "English:", c1Badge: "More to come...", c2Title: "Lessons & Practice", c2Badge: "Upcoming Steps", lesson1Title: "Basic Greetings", lesson1Desc: "Learn words like \"Hello\".", lesson1Btn: "Start", completeBtn: "I completed the lesson ✔️", status: "Step 6, Part 2 complete: Learning progress saving added." }
     };
 
     // تەلەپپۇز ئاۋازىنى قوزغىتىش (سۆزلۈك ئۈچۈن)
@@ -138,9 +150,9 @@
       if (textToSpeak !== "") { speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(textToSpeak); utterance.lang = lang; speechSynthesis.speak(utterance); }
     }
 
-    // --- 6-قەدەم، 1-قىسىم ئۈچۈن يېڭىلانغان دەرس كودلىرى ---
+    // --- 6-قەدەم، 2-قىسىم ئۈچۈن يېڭى فۇنكسىيەلەر ---
 
-    // دەرس مەزمۇنلىرى (بۇ يەرگە كېيىن باشقا دەرسلەرنى ئاسانلا قوشالايسىز)
+    // دەرس مەزمۇنلىرى
     const lessonData = {
       greetings: {
         ug: "باشلانغۇچ سالاملىشىش", ar: "التحيات الأساسية", en: "Basic Greetings",
@@ -151,7 +163,6 @@
           { ug: "خەيرى-خوش", ar: "وداعاً", en: "Goodbye" }
         ]
       }
-      // يېڭى دەرسلەرنى بۇ يەرگە قوشسىڭىز بولىدۇ
     };
 
     // تەلەپپۇز فۇنكسىيەسى (دەرس ئىچىدىكى سۆزلەرگە)
@@ -162,26 +173,18 @@
       const utterance = new SpeechSynthesisUtterance(text); utterance.lang = lang; speechSynthesis.speak(utterance);
     }
 
-    // دەرس كۆزنىكىنى ئېچىش (يېڭىلانغان فۇنكسىيە)
+    // دەرس كۆزنىكىنى ئېچىش
     function openLesson(lessonId) {
       const modal = document.getElementById("lessonModal"); const modalTitle = document.getElementById("modal-title"); const modalBody = document.getElementById("modal-body");
-      const data = lessonData[lessonId]; const currentLang = document.documentElement.lang; // ھازىرقى تىلنى ئېلىش
-
+      const data = lessonData[lessonId]; const currentLang = document.documentElement.lang;
       if (!data) return;
-
-      // ماۋزۇنى تىلغا ئاساسەن ئۆزگەرتىش
       modalTitle.textContent = data[currentLang];
-
-      // ئىبارىلەرنى قۇرۇش (ھازىرقى تىلنى ئاساس قىلىپ)
       let phrasesHTML = "";
       data.phrases.forEach(p => {
-        let mainText = p[currentLang]; // تاللانغان تىلدىكى ئاساسلىق سۆز
-        let foreignText = "";
-        // قوشۇمچە تىللارنى كۆرسىتىش
+        let mainText = p[currentLang]; let foreignText = "";
         if (currentLang === 'ug') { foreignText = `ئەرەبچە: ${p.ar} | ئىنگلىزچە: ${p.en}`; }
         else if (currentLang === 'ar') { foreignText = `ئۇيغۇرچە: ${p.ug} | ئىنگلىزچە: ${p.en}`; }
         else if (currentLang === 'en') { foreignText = `ئۇيغۇرچە: ${p.ug} | ئەرەبچە: ${p.ar}`; }
-
         phrasesHTML += `
           <div class="phrase-item">
             <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -192,8 +195,20 @@
           </div>
         `;
       });
-
       modalBody.innerHTML = phrasesHTML;
+      
+      // ئەگەر دەرس تاماملانغان بولسا، كۇنۇپكىنىڭ رەڭگىنى ئۆزگەرتىش
+      const btn = document.getElementById("complete-btn");
+      if (isLessonCompleted(lessonId)) {
+        btn.textContent = uiText[currentLang].completeBtn;
+        btn.style.background = '#065f46'; // توق يېشىل
+        btn.disabled = true;
+      } else {
+        btn.textContent = uiText[currentLang].completeBtn.replace('✔️', ''); // ئىچكى بەلگىنى ئېلىۋېتىش
+        btn.style.background = ''; // ئەسلى رەڭ
+        btn.disabled = false;
+      }
+      
       modal.style.display = "block";
     }
 
@@ -203,7 +218,36 @@
     // كۆزنەك سىرتىنى باسقاندا يېپىش
     window.onclick = function(event) { const modal = document.getElementById("lessonModal"); if (event.target == modal) { closeLesson(); } }
 
-    // تىل ئالماشتۇرۇش فۇنكسىيەسى
+    // --- يېڭى قوشۇلغان LocalStorage فۇنكسىيەلىرى ---
+
+    // دەرسنىڭ تاماملانغانلىقىنى تېلېفونغا ساقلاش
+    function markLessonCompleted(lessonId) {
+      localStorage.setItem(`muallim_lesson_${lessonId}`, 'completed');
+      updateLessonCardUI(lessonId);
+      closeLesson(); // كۆزنەكنى ئاپتوماتىك يېپىش
+    }
+
+    // دەرسنىڭ تاماملىنىش ھالىتىنى تەكشۈرۈش
+    function isLessonCompleted(lessonId) {
+      return localStorage.getItem(`muallim_lesson_${lessonId}`) === 'completed';
+    }
+
+    // دەرس كارتىسىنىڭ كۆرۈنمە يۈزىنى يېڭىلاش (يېشىللاشتۇرۇش)
+    function updateLessonCardUI(lessonId) {
+      const card = document.getElementById(`${lessonId}-card`);
+      if (card && isLessonCompleted(lessonId)) {
+        card.classList.add('completed');
+      }
+    }
+    
+    // بەت ئېچىلغاندا دەرس ھالەتلىرىنى ئەسلىگە كەلتۈرۈش
+    function initializeLessonStates() {
+      Object.keys(lessonData).forEach(lessonId => {
+        updateLessonCardUI(lessonId);
+      });
+    }
+
+    // تىل ئالماشتۇرۇش فۇنكسىيەسى (نەتىجە كۇنۇپكىسىنىمۇ ئۆز ئىچىگە ئالىدۇ)
     function setLang(code) {
       const t = uiText[code]; if (!t) return;
       document.documentElement.lang = t.lang; document.documentElement.dir = t.dir; document.title = t.title;
@@ -213,10 +257,24 @@
       document.getElementById("c1-badge").textContent = t.c1Badge; document.getElementById("c2-title").textContent = t.c2Title;
       document.getElementById("c2-badge").textContent = t.c2Badge; document.getElementById("lesson1-title").textContent = t.lesson1Title;
       document.getElementById("lesson1-desc").textContent = t.lesson1Desc; document.getElementById("lesson1-btn").textContent = t.lesson1Btn;
+      
+      // تىلغا ئاساسەن تاماملاش كۇنۇپكىسىنىڭ تېكىستىنى يېڭىلاش
+      const completeBtn = document.getElementById("complete-btn");
+      if (completeBtn.disabled) {
+          completeBtn.textContent = t.completeBtn; // e.g., "تاماملاندى ✔️"
+      } else {
+          completeBtn.textContent = t.completeBtn.replace('✔️', ''); // e.g., "دەرسنى تاماملىدىم"
+      }
+
       document.getElementById("btn-ug").classList.toggle("active", code === "ug");
       document.getElementById("btn-ar").classList.toggle("active", code === "ar");
       document.getElementById("btn-en").classList.toggle("active", code === "en");
     }
+
+    // بەت قاچىلىنىپ بولغاندا دەرس ھالەتلىرىنى قوزغىتىش
+    window.onload = function() {
+        initializeLessonStates();
+    };
   </script>
 </body>
 </html>
