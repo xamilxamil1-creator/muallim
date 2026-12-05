@@ -143,6 +143,28 @@
       border-radius: 16px;
       padding: 16px 20px;
       font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* تەلەپپۇز ئاۋازى كۇنۇپكىسى ئۇسلۇبى */
+    .speak-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px; 
+      transition: background 0.2s;
+      vertical-align: middle;
+    }
+    .speak-btn:hover {
+      background: var(--primary-dark);
     }
   </style>
 </head>
@@ -151,7 +173,7 @@
     <header>
       <div class="top-bar">
         <div class="brand">معلّم | Muallim</div>
-        <div class="lang-switcher">
+        <div class="lang-switcher" aria-label="Language selector">
           <button class="lang-btn active" onclick="setLang('ug')" id="btn-ug">ئۇيغۇرچە</button>
           <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
           <button class="lang-btn" onclick="setLang('en')" id="btn-en">English</button>
@@ -161,26 +183,41 @@
       <div class="hero-subtitle" id="hero-subtitle">سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.</div>
     </header>
 
+    <div class="status-box" id="status-box">
+      Muallim دېتالىغا خۇش كەلدىڭىز! تىل تاللاڭ ۋە سۆزلۈك ئۆگىنىشنى باشلاڭ.
+    </div>
+
     <div class="grid">
+      <!-- سۆزلۈك ئۆگىنىش بۆلىكى -->
       <div class="card">
         <h2 id="c1-title">سۆزلۈك ئۆگىنىش</h2>
-        <p id="c1-desc">ئۇيغۇرچە، ئەرەبچە ۋە ئىنگلىزچە سۆزلەرنى تەرجىمىسى بىلەن ئۆگىنىش بۆلىكى.</p>
-        <span class="badge" id="c1-badge">3-قەدەمدە تولۇقلىنىدۇ</span>
+        
+        <!-- سۆز كارتىسى (ئالما) -->
+        <div style="background: var(--bg); border-radius: 12px; padding: 16px; margin-top: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <span style="font-size: 1.2rem; font-weight: 700; color: var(--text);" id="word-ug">ئالما</span>
+            <button class="speak-btn" onclick="playWord('apple')" aria-label="تەلەپپۇزنى ئاڭلاش">🔊</button>
+          </div>
+          <div style="font-size: 1rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px;">
+            <p><strong id="lang-ar-label">ئەرەبچە:</strong> <span id="word-ar">تُفَّاحَة</span></p>
+            <p><strong id="lang-en-label">ئىنگلىزچە:</strong> <span id="word-en">Apple</span></p>
+          </div>
+        </div>
+        
+        <span class="badge" id="c1-badge">داۋاملىق قوشۇلىدۇ...</span>
       </div>
 
+      <!-- دەرسلەر بۆلىكى (كېيىنكى قەدەمدە تولۇقلىنىدۇ) -->
       <div class="card">
         <h2 id="c2-title">دەرسلەر ۋە مەشىقلەر</h2>
         <p id="c2-desc">كۈندىلىك ئىبارىلەر، سىناقلار ۋە ئۆگىنىش نەتىجىسىنى ساقلاش سىستېمىسى.</p>
         <span class="badge" id="c2-badge">كېيىنكى باسقۇچلار</span>
       </div>
     </div>
-
-    <div class="status-box" id="status-box">
-      2-قەدەم تاماملاندى: زامانىۋى كۆرۈنمە يۈزى ۋە تىل تاللاش ئاساسى قوشۇلدى.
-    </div>
   </div>
 
   <script>
+    // تىل تاللاش تېكىستلىرى
     const uiText = {
       ug: {
         dir: "rtl",
@@ -189,12 +226,13 @@
         heroTitle: "ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى",
         heroSubtitle: "سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.",
         c1Title: "سۆزلۈك ئۆگىنىش",
-        c1Desc: "ئۇيغۇرچە، ئەرەبچە ۋە ئىنگلىزچە سۆزلەرنى تەرجىمىسى بىلەن ئۆگىنىش بۆلىكى.",
-        c1Badge: "3-قەدەمدە تولۇقلىنىدۇ",
+        langArLabel: "ئەرەبچە:",
+        langEnLabel: "ئىنگلىزچە:",
+        c1Badge: "داۋاملىق قوشۇلىدۇ...",
         c2Title: "دەرسلەر ۋە مەشىقلەر",
         c2Desc: "كۈندىلىك ئىبارىلەر، سىناقلار ۋە ئۆگىنىش نەتىجىسىنى ساقلاش سىستېمىسى.",
         c2Badge: "كېيىنكى باسقۇچلار",
-        status: "2-قەدەم تاماملاندى: زامانىۋى كۆرۈنمە يۈزى ۋە تىل تاللاش ئاساسى قوشۇلدى."
+        status: "Muallim دېتالىغا خۇش كەلدىڭىز! تىل تاللاڭ ۋە سۆزلۈك ئۆگىنىشنى باشلاڭ."
       },
       ar: {
         dir: "rtl",
@@ -203,12 +241,13 @@
         heroTitle: "منصة تعليم العربية والإنجليزية للناطقين بالأويغورية",
         heroSubtitle: "حفظ المفردات وتدريب النطق والدروس في مكان واحد — قيد التطوير خطوة بخطوة.",
         c1Title: "تعلّم المفردات",
-        c1Desc: "قسم لتعلّم الكلمات الأويغورية والعربية والإنجليزية مع الترجمة.",
-        c1Badge: "يُضاف في الخطوة 3",
+        langArLabel: "اللغة العربية:",
+        langEnLabel: "اللغة الإنجليزية:",
+        c1Badge: "يُضاف المزيد...",
         c2Title: "الدروس والتمارين",
         c2Desc: "عبارات يومية واختبارات ونظام لحفظ تقدم التعلّم.",
         c2Badge: "الخطوات القادمة",
-        status: "اكتملت الخطوة 2: تمت إضافة الواجهة الحديثة وأسس اختيار اللغة."
+        status: "أهلاً بكم في تطبيق معلّم! اختر لغة وابدأ في تعلّم المفردات."
       },
       en: {
         dir: "ltr",
@@ -217,15 +256,37 @@
         heroTitle: "Arabic & English Learning Platform for Uyghur Speakers",
         heroSubtitle: "Vocabulary memorization, pronunciation practice, and lessons in one place — built step by step.",
         c1Title: "Vocabulary Learning",
-        c1Desc: "Learn Uyghur, Arabic, and English words with translations.",
-        c1Badge: "Added in Step 3",
+        langArLabel: "Arabic:",
+        langEnLabel: "English:",
+        c1Badge: "More to come...",
         c2Title: "Lessons & Practice",
         c2Desc: "Daily phrases, quizzes, and learning progress saving.",
         c2Badge: "Upcoming Steps",
-        status: "Step 2 complete: Modern UI and language switcher foundation added."
+        status: "Welcome to Muallim! Select a language and start learning vocabulary."
       }
     };
 
+    // تەلەپپۇز ئاۋازىنى قوزغىتىش فۇنكسىيەسى
+    function playWord(word) {
+      let textToSpeak = "";
+      let lang = "";
+
+      if (word === 'apple') {
+        textToSpeak = "Apple"; // ئاۋاز چىقىرىلىدىغان سۆز (ئىنگلىزچە)
+        lang = "en-US";
+      }
+      // كېيىنكى سۆزلەرنى بۇ يەرگە قوشىمىز
+
+      if (textToSpeak !== "") {
+        // ئەگەر بۇرۇنقى ئاۋاز بولسا توختىتىش
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = lang;
+        speechSynthesis.speak(utterance);
+      }
+    }
+
+    // تىل ئالماشتۇرۇش فۇنكسىيەسى
     function setLang(code) {
       const t = uiText[code];
       if (!t) return;
@@ -233,16 +294,19 @@
       document.documentElement.dir = t.dir;
       document.title = t.title;
 
+      // تېكىستلەرنى ئۆزگەرتىش
       document.getElementById("hero-title").textContent = t.heroTitle;
       document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("status-box").textContent = t.status;
       document.getElementById("c1-title").textContent = t.c1Title;
-      document.getElementById("c1-desc").textContent = t.c1Desc;
+      document.getElementById("lang-ar-label").textContent = t.langArLabel;
+      document.getElementById("lang-en-label").textContent = t.langEnLabel;
       document.getElementById("c1-badge").textContent = t.c1Badge;
       document.getElementById("c2-title").textContent = t.c2Title;
       document.getElementById("c2-desc").textContent = t.c2Desc;
       document.getElementById("c2-badge").textContent = t.c2Badge;
-      document.getElementById("status-box").textContent = t.status;
 
+      // كۇنۇپكا ئۇسلۇبىنى ئۆزگەرتىش (ئاكتىپلاش)
       document.getElementById("btn-ug").classList.toggle("active", code === "ug");
       document.getElementById("btn-ar").classList.toggle("active", code === "ar");
       document.getElementById("btn-en").classList.toggle("active", code === "en");
