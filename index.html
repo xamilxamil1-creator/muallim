@@ -146,6 +146,7 @@
       margin-bottom: 20px;
     }
 
+    /* تەلەپپۇز ئاۋازى كۇنۇپكىسى ئۇسلۇبى */
     .speak-btn {
       background: var(--primary);
       color: white;
@@ -165,6 +166,59 @@
     .speak-btn:hover {
       background: var(--primary-dark);
     }
+
+    /* دەرس كۆزنىكى (Popup) ئۇسلۇبى */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.5); 
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-content {
+      background-color: var(--card);
+      margin: 15% auto; 
+      padding: 24px;
+      border: 1px solid var(--border);
+      width: 90%; 
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {transform: translateY(-50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    .close-modal {
+      color: var(--muted);
+      float: left;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: -10px;
+    }
+
+    .close-modal:hover,
+    .close-modal:focus {
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .phrase-item {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-right: 4px solid var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -183,7 +237,7 @@
     </header>
 
     <div class="status-box" id="status-box">
-      4-قەدەم: «باشلانغۇچ سالاملىشىش» دەرسى قوشۇلدى. تىل تاللاپ سىناپ بېقىڭ.
+      5-قەدەم تاماملاندى: «باشلانغۇچ سالاملىشىش» دەرسى ئېچىلىدىغان بولدى. تىل تاللاپ سىناپ بېقىڭ.
     </div>
 
     <div class="grid">
@@ -207,7 +261,6 @@
       <div class="card">
         <h2 id="c2-title">دەرسلەر ۋە مەشىقلەر</h2>
         
-        <!-- يېڭى قوشۇلغان دەرس -->
         <div style="margin-top: 12px;">
           <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--border);">
             <div style="background: var(--accent); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
@@ -215,9 +268,9 @@
               <div style="font-weight: 600; color: var(--text);" id="lesson1-title">باشلانغۇچ سالاملىشىش</div>
               <div style="font-size: 0.9rem; color: var(--muted);" id="lesson1-desc">«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.</div>
             </div>
-            <a href="#" style="margin-right: auto; background: var(--primary); color: white; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem;" id="lesson1-btn">باشلاش</a>
+            <!-- يېڭىلاش: <a> دىن <button> غا ئۆزگەردى -->
+            <button onclick="openLesson('greetings')" style="margin-right: auto; background: var(--primary); color: white; padding: 6px 12px; border-radius: 20px; border: none; cursor: pointer; font-size: 0.85rem;" id="lesson1-btn">باشلاش</button>
           </div>
-          <!-- كېيىنكى دەرسلەرنى بۇ يەرگە قوشىمىز -->
         </div>
         
         <span class="badge" id="c2-badge">داۋاملىق قوشۇلىدۇ...</span>
@@ -225,94 +278,97 @@
     </div>
   </div>
 
+  <!-- دەرس كۆرسىتىش كۆزنىكى (Popup Modal) -->
+  <div id="lessonModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeLesson()">&times;</span>
+      <h2 id="modal-title" style="color: var(--primary-dark); margin-bottom: 20px; text-align: center;">دەرس مەزمۇنى</h2>
+      
+      <div id="modal-body">
+        <!-- بۇ يەرگە JavaScript ئارقىلىق مەزمۇن قوشۇلىدۇ -->
+      </div>
+    </div>
+  </div>
+
   <script>
+    // تىل تاللاش تېكىستلىرى
     const uiText = {
-      ug: {
-        dir: "rtl",
-        lang: "ug",
-        title: "معلّم | Muallim",
-        heroTitle: "ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى",
-        heroSubtitle: "سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.",
-        c1Title: "سۆزلۈك ئۆگىنىش",
-        langArLabel: "ئەرەبچە:",
-        langEnLabel: "ئىنگلىزچە:",
-        c1Badge: "داۋاملىق قوشۇلىدۇ...",
-        c2Title: "دەرسلەر ۋە مەشىقلەر",
-        c2Badge: "داۋاملىق قوشۇلىدۇ...",
-        lesson1Title: "باشلانغۇچ سالاملىشىش",
-        lesson1Desc: "«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.",
-        lesson1Btn: "باشلاش",
-        status: "4-قەدەم: «باشلانغۇچ سالاملىشىش» دەرسى قوشۇلدى. تىل تاللاپ سىناپ بېقىڭ."
-      },
-      ar: {
-        dir: "rtl",
-        lang: "ar",
-        title: "معلّم | Muallim",
-        heroTitle: "منصة تعليم العربية والإنجليزية للناطقين بالأويغورية",
-        heroSubtitle: "حفظ المفردات وتدريب النطق والدروس في مكان واحد — قيد التطوير خطوة بخطوة.",
-        c1Title: "تعلّم المفردات",
-        langArLabel: "اللغة العربية:",
-        langEnLabel: "اللغة الإنجليزية:",
-        c1Badge: "يُضاف المزيد...",
-        c2Title: "الدروس والتمارين",
-        c2Badge: "الخطوات القادمة",
-        lesson1Title: "التحيات الأساسية",
-        lesson1Desc: "تعلّم كلمات مثل \"مرحباً\".",
-        lesson1Btn: "ابدأ",
-        status: "تمت إضافة الخطوة 4: التحيات الأساسية. اختر لغة للتجربة."
-      },
-      en: {
-        dir: "ltr",
-        lang: "en",
-        title: "Muallim | معلّم",
-        heroTitle: "Arabic & English Learning Platform for Uyghur Speakers",
-        heroSubtitle: "Vocabulary memorization, pronunciation practice, and lessons in one place — built step by step.",
-        c1Title: "Vocabulary Learning",
-        langArLabel: "Arabic:",
-        langEnLabel: "English:",
-        c1Badge: "More to come...",
-        c2Title: "Lessons & Practice",
-        c2Badge: "Upcoming Steps",
-        lesson1Title: "Basic Greetings",
-        lesson1Desc: "Learn words like \"Hello\".",
-        lesson1Btn: "Start",
-        status: "Step 4 complete: Basic Greetings. Select a language to test."
+      ug: { dir: "rtl", lang: "ug", title: "معلّم | Muallim", heroTitle: "ئۇيغۇرلار ئۈچۈن ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىش سۇپىسى", heroSubtitle: "سۆزلۈك يادلاش، تەلەپپۇز مەشىقى ۋە دەرسلەر بىر يەردە — باسقۇچمۇباسقۇچ تەرەققىي قىلدۇرۇلماقتا.", c1Title: "سۆزلۈك ئۆگىنىش", langArLabel: "ئەرەبچە:", langEnLabel: "ئىنگلىزچە:", c1Badge: "داۋاملىق قوشۇلىدۇ...", c2Title: "دەرسلەر ۋە مەشىقلەر", c2Badge: "داۋاملىق قوشۇلىدۇ...", lesson1Title: "باشلانغۇچ سالاملىشىش", lesson1Desc: "«ياخشىمۇسىز» قاتارلىق سۆزلەرنى ئۆگىنىش.", lesson1Btn: "باشلاش", status: "5-قەدەم تاماملاندى: «باشلانغۇچ سالاملىشىش» دەرسى ئېچىلىدىغان بولدى. تىل تاللاپ سىناپ بېقىڭ." },
+      ar: { dir: "rtl", lang: "ar", title: "معلّم | Muallim", heroTitle: "منصة تعليم العربية والإنجليزية للناطقين بالأويغورية", heroSubtitle: "حفظ المفردات وتدريب النطق والدروس في مكان واحد — قيد التطوير خطوة بخطوة.", c1Title: "تعلّم المفردات", langArLabel: "اللغة العربية:", langEnLabel: "اللغة الإنجليزية:", c1Badge: "يُضاف المزيد...", c2Title: "الدروس والتمارين", c2Badge: "الخطوات القادمة", lesson1Title: "التحيات الأساسية", lesson1Desc: "تعلّم كلمات مثل \"مرحباً\".", lesson1Btn: "ابدأ", status: "اكتملت الخطوة 5: تم إضافة نافذة درس التحيات الأساسية." },
+      en: { dir: "ltr", lang: "en", title: "Muallim | معلّم", heroTitle: "Arabic & English Learning Platform for Uyghur Speakers", heroSubtitle: "Vocabulary memorization, pronunciation practice, and lessons in one place — built step by step.", c1Title: "Vocabulary Learning", langArLabel: "Arabic:", langEnLabel: "English:", c1Badge: "More to come...", c2Title: "Lessons & Practice", c2Badge: "Upcoming Steps", lesson1Title: "Basic Greetings", lesson1Desc: "Learn words like \"Hello\".", lesson1Btn: "Start", status: "Step 5 complete: Basic Greetings lesson modal added." }
+    };
+
+    // تەلەپپۇز ئاۋازىنى قوزغىتىش فۇنكسىيەسى (سۆزلۈك ئۈچۈن)
+    function playWord(word) {
+      let textToSpeak = ""; let lang = "";
+      if (word === 'apple') { textToSpeak = "Apple"; lang = "en-US"; }
+      if (textToSpeak !== "") { speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(textToSpeak); utterance.lang = lang; speechSynthesis.speak(utterance); }
+    }
+
+    // --- 5-قەدەم قوشۇلدى: دەرس كۆزنىكى ئۈچۈن فۇنكسىيەلەر ---
+
+    // دەرس مەزمۇنلىرى
+    const lessonData = {
+      greetings: {
+        ug: "باشلانغۇچ سالاملىشىش", ar: "التحيات الأساسية", en: "Basic Greetings",
+        phrases: [
+          { ug: "ياخشىمۇسىز", ar: "مرحبا", en: "Hello" },
+          { ug: "ۋەئەلەيكۇم ئەسسالام", ar: "وعليكم السلام", en: "Wa Alaykum As-salam" },
+          { ug: "ئەسسالامۇئەلەيكۇم", ar: "السلام عليكم", en: "As-salam Alaykum" },
+          { ug: "خەيرى-خوش", ar: "وداعاً", en: "Goodbye" }
+        ]
       }
     };
 
-    function playWord(word) {
-      let textToSpeak = "";
-      let lang = "";
-      if (word === 'apple') {
-        textToSpeak = "Apple";
-        lang = "en-US";
-      }
-      if (textToSpeak !== "") {
-        speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(textToSpeak);
-        utterance.lang = lang;
-        speechSynthesis.speak(utterance);
-      }
+    // تەلەپپۇز فۇنكسىيەسى (دەرس ئىچىدىكى سۆزلەرگە)
+    function playText(text) {
+      if (!text) return; speechSynthesis.cancel();
+      let lang = 'ar-SA'; // ئاساسلىق ئەرەبچە سۆزلەرگە
+      if (/^[a-zA-Z\s]+$/.test(text)) { lang = 'en-US'; } // ئەگەر ئىنگلىزچە بولسا
+      const utterance = new SpeechSynthesisUtterance(text); utterance.lang = lang; speechSynthesis.speak(utterance);
     }
 
+    // دەرس كۆزنىكىنى ئېچىش
+    function openLesson(lessonId) {
+      const modal = document.getElementById("lessonModal"); const modalTitle = document.getElementById("modal-title"); const modalBody = document.getElementById("modal-body");
+      const data = lessonData[lessonId]; const currentLang = document.documentElement.lang;
+      if (!data) return;
+      modalTitle.textContent = data[currentLang]; // تىلغا ئاساسەن ماۋزۇنى قويۇش
+      let phrasesHTML = "";
+      data.phrases.forEach(p => {
+        let mainText = p[currentLang]; let foreignText = "";
+        if (currentLang === 'ug') { foreignText = `ئەرەبچە: ${p.ar} | ئىنگلىزچە: ${p.en}`; }
+        else if (currentLang === 'ar') { foreignText = `ئۇيغۇرچە: ${p.ug} | ئىنگلىزچە: ${p.en}`; }
+        else if (currentLang === 'en') { foreignText = `ئۇيغۇرچە: ${p.ug} | ئەرەبچە: ${p.ar}`; }
+        phrasesHTML += `
+          <div class="phrase-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 1.1rem; font-weight: 600; color: var(--text);">${mainText}</span>
+              <button class="speak-btn" onclick="playText('${p.ar}')" aria-label="تەلەپپۇزنى ئاڭلاش">🔊</button>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--muted); margin-top: 4px;">${foreignText}</p>
+          </div>
+        `;
+      });
+      modalBody.innerHTML = phrasesHTML; modal.style.display = "block";
+    }
+
+    // دەرس كۆزنىكىنى يېپىش
+    function closeLesson() { const modal = document.getElementById("lessonModal"); modal.style.display = "none"; speechSynthesis.cancel(); }
+
+    // كۆزنەك سىرتىنى باسقاندا يېپىش
+    window.onclick = function(event) { const modal = document.getElementById("lessonModal"); if (event.target == modal) { closeLesson(); } }
+
+    // تىل ئالماشتۇرۇش فۇنكسىيەسى (يېڭى كۆزنەك مەزمۇنىنى ۋە كۇنۇپka تۈرىنى ئۆز ئىچىگە ئالىدۇ)
     function setLang(code) {
-      const t = uiText[code];
-      if (!t) return;
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
-      document.title = t.title;
-      document.getElementById("hero-title").textContent = t.heroTitle;
-      document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
-      document.getElementById("status-box").textContent = t.status;
-      document.getElementById("c1-title").textContent = t.c1Title;
-      document.getElementById("lang-ar-label").textContent = t.langArLabel;
-      document.getElementById("lang-en-label").textContent = t.langEnLabel;
-      document.getElementById("c1-badge").textContent = t.c1Badge;
-      document.getElementById("c2-title").textContent = t.c2Title;
-      document.getElementById("c2-badge").textContent = t.c2Badge;
-      document.getElementById("lesson1-title").textContent = t.lesson1Title;
-      document.getElementById("lesson1-desc").textContent = t.lesson1Desc;
-      document.getElementById("lesson1-btn").textContent = t.lesson1Btn;
+      const t = uiText[code]; if (!t) return;
+      document.documentElement.lang = t.lang; document.documentElement.dir = t.dir; document.title = t.title;
+      document.getElementById("hero-title").textContent = t.heroTitle; document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("status-box").textContent = t.status; document.getElementById("c1-title").textContent = t.c1Title;
+      document.getElementById("lang-ar-label").textContent = t.langArLabel; document.getElementById("lang-en-label").textContent = t.langEnLabel;
+      document.getElementById("c1-badge").textContent = t.c1Badge; document.getElementById("c2-title").textContent = t.c2Title;
+      document.getElementById("c2-badge").textContent = t.c2Badge; document.getElementById("lesson1-title").textContent = t.lesson1Title;
+      document.getElementById("lesson1-desc").textContent = t.lesson1Desc; document.getElementById("lesson1-btn").textContent = t.lesson1Btn;
       document.getElementById("btn-ug").classList.toggle("active", code === "ug");
       document.getElementById("btn-ar").classList.toggle("active", code === "ar");
       document.getElementById("btn-en").classList.toggle("active", code === "en");
