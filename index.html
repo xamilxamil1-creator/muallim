@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُعَلِّم | Muallim</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#18243a}
+header{background:#172d50;color:white;padding:28px 20px;border-radius:0 0 25px 25px}
+.logo{font-size:30px;font-weight:bold}
+header p{color:#d6e2f4}
+main{padding:20px;max-width:650px;margin:auto}
+h2{font-size:21px}
+.card{background:white;padding:18px;margin:13px 0;border-radius:16px;box-shadow:0 3px 12px #0000000c}
+button,select{border:0;border-radius:12px;padding:13px;font-size:16px}
+button{background:#2458a5;color:white;cursor:pointer}
+select{background:#edf1f8;width:100%;margin:8px 0}
+.languages{display:flex;gap:10px}
+.languages button{flex:1}
+.word{font-size:25px;font-weight:bold;margin:12px 0}
+.small{color:#69758a}
+#lesson{display:none}
+#lesson button{margin:5px}
+footer{text-align:center;padding:25px;color:#788398}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">مُعَلِّم 📚</div>
+<p>تىل ئۆگىنىشنى بۈگۈن باشلا!</p>
+</header>
+
+<main>
+<div class="card">
+<h2>ئۆگەنمەكچى بولغان تىلنى تاللا</h2>
+<div class="languages">
+<button onclick="choose('ar')">ئەرەبچە 🇸🇦</button>
+<button onclick="choose('en')">ئىنگلىزچە 🇬🇧</button>
+</div>
+<p class="small" id="selected">تىل تاللىمىدىڭىز</p>
+</div>
+
+<div class="card">
+<h2>سەۋىيەڭىزنى تاللاڭ</h2>
+<select id="level">
+<option value="beginner">باشلانغۇچ</option>
+<option value="intermediate">ئوتتۇرا</option>
+<option value="advanced">يۇقىرى</option>
+</select>
+<button style="width:100%" onclick="start()">دەرسنى باشلاش ←</button>
+</div>
+
+<div class="card" id="lesson">
+<h2 id="lessonTitle">بىرىنچى دەرس</h2>
+<p class="small">سۆزنى ئۆگىنىڭ ۋە تەلەپپۇزىنى ئاڭلاڭ</p>
+<div class="word" id="word"></div>
+<p id="translation"></p>
+<button onclick="speak()">🔊 ئاۋازنى ئاڭلاش</button>
+<button onclick="next()">كېيىنكى سۆز ←</button>
+</div>
+
+<div class="card">
+<h2>📖 مۇعَلِّم نىڭ مەقسىتى</h2>
+<p>ئەرەبچە ۋە ئىنگلىزچىنى ئۇيغۇرچە چۈشەندۈرۈش ئارقىلىق ئاسان ئۆگىنىش.</p>
+<p class="small">دەرسلەر سەۋىيەڭىزگە ماس ھالدا تاللىنىدۇ.</p>
+</div>
+</main>
+
+<footer>مُعَلِّم © 2026 · تىل ئۆگىنىش سۇپىسى</footer>
+
+<script>
+let language='ar';
+let index=0;
+
+const lessons={
+ar:[
+['مَرْحَبًا','سالام','مرحبا'],
+['شُكْرًا','رەھمەت','شكرا'],
+['كِتَاب','كىتاب','كتاب'],
+['مَاء','سۇ','ماء'],
+['بَيْت','ئۆي','بيت']
+],
+en:[
+['Hello','سالام','Hello'],
+['Thank you','رەھمەت','Thank you'],
+['Book','كىتاب','Book'],
+['Water','سۇ','Water'],
+['House','ئۆي','House']
+]
+};
+
+function choose(lang){
+language=lang;
+index=0;
+document.getElementById('selected').textContent=
+lang==='ar'?'تاللانغان تىل: فۇسھە ئەرەبچە':'تاللانغان تىل: ئىنگلىزچە';
+}
+
+function start(){
+document.getElementById('lesson').style.display='block';
+index=0;
+show();
+document.getElementById('lesson').scrollIntoView({behavior:'smooth'});
+}
+
+function show(){
+let item=lessons[language][index];
+document.getElementById('lessonTitle').textContent=
+'دەرس '+(index+1);
+document.getElementById('word').textContent=item[0];
+document.getElementById('translation').textContent=
+'ئۇيغۇرچە مەنىسى: '+item[1];
+}
+
+function next(){
+index=(index+1)%lessons[language].length;
+show();
+}
+
+function speak(){
+let item=lessons[language][index];
+let speech=new SpeechSynthesisUtterance(item[2]);
+speech.lang=language==='ar'?'ar-SA':'en-US';
+speechSynthesis.speak(speech);
+}
+</script>
+</body>
+</html>
+
