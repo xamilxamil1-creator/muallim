@@ -6,7 +6,6 @@
 <title>معلّم | Muallim</title>
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--fg:#17302a;--mut:#667a74;--ac:#0f766e;--ok:#15803d;--no:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1a18;--card:#182723;--fg:#e8f1ee;--mut:#9bb0aa;--ac:#14b8a6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"UKIJ Tuz","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7}
 main{max-width:520px;margin:auto;padding:16px}
@@ -26,6 +25,17 @@ header p{margin:0;opacity:.85}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:center;box-shadow:0 2px 10px #0002}
 .tile b{flex:1}.tile small{color:var(--mut)}.ico{font-size:2.4rem}
+
+:root{--bg:#eef7ff;--card:#fff;--fg:#0b2e4f;--mut:#4f6f8d;--ac:#0369c9}
+html{background:var(--bg)}
+body{background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#eef7ffd9,#eef7ffd9),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20200%22%20%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22%230099ff%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22100%22%20r%3D%2252%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22100%22%20r%3D%2243%22%20fill%3D%22%230099ff%22/%3E%3Cpolygon%20fill%3D%22%23fff%22%20points%3D%22148%2C100%20170%2C93%20170%2C70%20184%2C89%20206%2C81%20193%2C100%20206%2C119%20184%2C111%20170%2C130%20170%2C107%22/%3E%3C/svg%3E") center/cover}
+header{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20200%22%20%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22%230099ff%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22100%22%20r%3D%2252%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22100%22%20r%3D%2243%22%20fill%3D%22%230099ff%22/%3E%3Cpolygon%20fill%3D%22%23fff%22%20points%3D%22148%2C100%20170%2C93%20170%2C70%20184%2C89%20206%2C81%20193%2C100%20206%2C119%20184%2C111%20170%2C130%20170%2C107%22/%3E%3C/svg%3E") center/cover;aspect-ratio:3/2;border-radius:24px;border:4px solid #fff;box-shadow:0 6px 20px #0369c955;display:flex;flex-direction:column;justify-content:space-between;padding:8px;text-shadow:0 1px 6px #00325f}
+header h1{margin:0}
+.card,.tile{border:1px solid #cfe6fb;box-shadow:0 4px 14px #0369c922}
+.ico{background:#e3f2ff;border-radius:50%;width:64px;height:64px;line-height:64px;margin:auto;font-size:2rem}
+button{box-shadow:0 2px 6px #0369c933}
+button.alt{background:#fff}
 </style>
 </head>
 <body>
