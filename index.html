@@ -118,6 +118,10 @@ header h1{font-size:1.9rem;text-shadow:0 2px 10px #00274f}
 #app>h2{font-size:1.6rem;text-shadow:0 2px 8px #0008}
 .course b{font-size:1.45rem}
 .item{padding:12px 10px}
+#proverb{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 30%,#1769c4,#051533);animation:in .4s}
+#proverb .box{width:100%;max-width:420px;text-align:center;color:#fff;border:2px solid var(--gold);border-radius:28px;padding:28px 18px;background:#ffffff14;box-shadow:0 18px 40px #0008,inset 0 0 0 6px #e8c36a22}
+#proverb h3,#proverb .orn{color:var(--gold);margin:4px}
+#proverb p{font-size:1.6rem;line-height:2.1;font-weight:700}
 </style>
 </head>
 <body>
@@ -238,7 +242,19 @@ function quiz(i){
   }));
  })();
 }
+const P=["بىلىمسىز بىر ياشار، بىلىملىك مىڭ ياشار.", "تاما-تاما كۆل بولۇر.", "دوست كۈلپەتتە سىنىلۇر.", "يەتتە ئۆلچەپ، بىر كەس.", "سەۋرنىڭ تېگى سېرىق ئالتۇن.", "ئەقىل ياشتا ئەمەس، باشتا.", "يىگىتكە يەتمىش ھۈنەر ئاز.", "بۆلۈنگەننى بۆرە يەر.", "ئەمگەك قىلساڭ، ئېشىڭ تاتلىق.", "بۈگۈنكى ئىشنى ئەتىگە قويما.", "ھەرىكەتتە بەرىكەت.", "تەن ساقلىق — زور بايلىق.", "ياخشى سۆز — جان ئوزۇقى.", "ئاز سۆزلە، كۆپ ئاڭلا.", "ئىلگىرى ئويلا، ئاندىن سۆزلە.", "بىلەكلىك بىرنى يېڭەر، بىلىملىك مىڭنى.", "ئۆگىنىشنىڭ ئەرتە-كېچى يوق.", "كىتاب — بىلىم بۇلىقى.", "بىرلىك بار يەردە تىرىكلىك بار.", "قوشناڭ تىنچ — سەن تىنچ.", "دوست ئاچچىق سۆزلەر، دۈشمەن كۈلدۈرۈپ.", "ۋەتەنسىز ئادەم — ناۋاسىز بۇلبۇل.", "ئالتۇن ئالما، دۇئا ئال.", "تىل — دىل ئاچقۇچى."];
+function proverb(){
+ let bag=[];try{bag=JSON.parse(localStorage.getItem("muallim_bag")||"[]")}catch(e){}
+ bag=bag.filter(i=>i<P.length);
+ if(!bag.length)bag=mix(P.map((_,i)=>i));
+ const i=bag.pop();try{localStorage.setItem("muallim_bag",JSON.stringify(bag))}catch(e){}
+ const d=document.createElement("div");d.id="proverb";
+ d.innerHTML=`<div class="box"><div class="orn">✦ ❖ ✦</div><h3>ئۇيغۇر ماقال-تەمسىلى</h3><p>${P[i]}</p><button id="enter">ئەپكە كىرىش</button></div>`;
+ document.body.appendChild(d);
+ document.getElementById("enter").onclick=()=>d.remove();
+}
 user?portal():register();
+proverb();
 </script>
 </body>
 </html>
