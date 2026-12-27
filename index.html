@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <title>معلّم | Muallim</title>
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--fg:#17302a;--mut:#667a74;--ac:#0f766e;--ok:#15803d;--no:#b91c1c}
@@ -72,6 +73,51 @@ header h1{font-size:1.5rem}header p{font-size:.85rem}
 .item.done{background:#fffbea}.item small{color:var(--mut)}
 .em{font-size:1.5rem}
 [hidden]{display:none!important}
+
+/* luxury */
+:root{--bg:#061a3a;--card:#fff;--fg:#0c2347;--mut:#5b6f92;--ac:#0b4fa8;--gold:#e8c36a}
+html{background:#061a3a}
+body::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2280%22%20height%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23e8c36a%22%20stroke-opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M40%208l9%2023%2023%209-23%209-9%2023-9-23-23-9%2023-9z%22/%3E%3Cpath%20d%3D%22M17%2017h46v46H17z%22/%3E%3C/svg%3E"),radial-gradient(circle at 50% 0,#1769c4,#0a2f68 45%,#051533)}
+header{border:2px solid var(--gold);box-shadow:0 0 0 4px #e8c36a33,0 12px 30px #0007}
+header h1{color:#fff}header p{color:#ffedbd;opacity:1}
+main>#app>h2,main>#app>p.mut,.bar h2,#note{color:#fff}
+#app>p.mut{color:#cfe0ff}
+.card,.group{background:linear-gradient(180deg,#fff,#f4f8ff);color:var(--fg);border:1px solid var(--gold);box-shadow:0 10px 26px #0006}
+.card{border-radius:24px}
+.group{border-radius:20px}
+.group summary .em{background:linear-gradient(135deg,#0b4fa8,#061a3a);border:2px solid var(--gold);border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.group summary::after{content:"‹";color:#b8891f;font-size:1.6rem;transition:transform .2s}
+.group[open] summary::after{transform:rotate(-90deg)}
+.group[open] summary{background:linear-gradient(90deg,#fff6dd,#fff)}
+button{background:linear-gradient(135deg,#1565c8,#0a2f68);border:1px solid var(--gold);color:#fff}
+button.alt{background:#fff;color:#0a2f68;border:1px solid var(--gold)}
+.course{position:relative;overflow:hidden;border:2px solid var(--gold);box-shadow:0 14px 30px #0008;background:linear-gradient(145deg,#1877d8,#0a2f68)}
+.course.en{background:linear-gradient(145deg,#173b7a,#050f28)}
+.course span{color:var(--gold);width:84px;height:84px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin-bottom:8px;font-size:2.6rem}
+.course small{color:#ffedbd}
+.course::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;transform:skewX(-20deg);background:#ffffff22;animation:shine 4s infinite}
+@keyframes shine{60%,100%{left:130%}}
+progress,progress::-webkit-progress-bar{background:#e4ebf7}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#b8891f,#f5d98b)}
+.field{border:2px solid var(--gold);box-shadow:0 6px 16px #0004}
+.study .ar{color:#0a2f68}
+.ico{background:linear-gradient(135deg,#0b4fa8,#061a3a);border:2px solid var(--gold)}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--no);color:#fff}
+.item{border-top:1px solid #f0e3bd}
+.ar[lang="ar"]{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700;line-height:2.1;animation:word .5s ease;border-bottom:3px double var(--gold);padding-bottom:6px}
+.study .ar[lang="ar"]{font-size:3.4rem}
+@keyframes word{from{opacity:0;transform:scale(.8)}}
+body{font-family:"Noto Naskh Arabic","UKIJ Tuz",Tahoma,sans-serif}
+header{position:relative;overflow:hidden;min-height:130px}
+header::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-120px;transform:skewX(-20deg);background:#ffffff33;animation:shine 5s infinite}
+header h1{font-size:1.9rem;text-shadow:0 2px 10px #00274f}
+.card{position:relative;outline:1px solid #e8c36a88;outline-offset:-8px}
+.study::before,.study::after{content:"✦";position:absolute;top:12px;color:#c99a2e;font-size:1.2rem}
+.study::before{right:16px}.study::after{left:16px}
+.study .ar[lang="ar"]{color:#0a2f68;background:linear-gradient(180deg,#fffaf0,#fff);border:2px solid var(--gold);border-radius:20px;padding:10px 6px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #e8c36a66}
+#app>h2{font-size:1.6rem;text-shadow:0 2px 8px #0008}
+.course b{font-size:1.45rem}
+.item{padding:12px 10px}
 </style>
 </head>
 <body>
@@ -114,8 +160,13 @@ function play(key){
  wait=setTimeout(fallback,2000);
  s.speak(utter);
 }
+// put sukun on an unmarked final consonant (pause form)
+const vowel=t=>t.replace(/([\u0621-\u063A\u0641-\u0648\u064A])(?=[؟?]?$)/,(c,_,i)=>{
+ const p=t.slice(0,i);
+ if("اآ".includes(c)||(c==="و"&&p.endsWith("\u064F"))||(c==="ي"&&p.endsWith("\u0650")))return c;
+ return c+"\u0652"});
 const word=w=>C==="ar"?w[0]:w[2];
-const wordHtml=w=>C==="ar"?`<div class="ar" lang="ar">${w[0]}</div>`:`<div class="ar" lang="en" dir="ltr">${w[2]}</div>`;
+const wordHtml=w=>C==="ar"?`<div class="ar" lang="ar">${vowel(w[0])}</div>`:`<div class="ar" lang="en" dir="ltr">${w[2]}</div>`;
 const key=i=>C==="ar"?String(i):"en"+i;
 function el(html){app.innerHTML=html;scrollTo(0,0)}
 function on(id,f){document.getElementById(id).onclick=f}
