@@ -53,6 +53,25 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,#0ea5e9,#0369c
 #search{width:100%;font:inherit;padding:12px 16px;border-radius:999px;border:2px solid #b9ddfb;background:#fff;color:var(--fg);margin-bottom:12px;outline-color:#0099ff}
 .study .ar{font-size:2.8rem;margin:20px 0;color:#0369c9}
 .tile[hidden]{display:none}
+header{aspect-ratio:auto;min-height:110px;justify-content:center}
+header{background-size:auto 100%!important;background-repeat:no-repeat!important;background-position:left center!important;background-color:#0099ff!important;padding-left:140px}
+header h1{font-size:1.5rem}header p{font-size:.85rem}
+.group summary small{direction:ltr}
+.field{width:100%;font:inherit;padding:12px 16px;border-radius:999px;border:2px solid #b9ddfb;background:#fff;color:var(--fg);margin-bottom:8px;outline-color:#0099ff}
+.small{font-size:.85rem}
+.course{display:flex;flex-direction:column;align-items:center;width:100%;margin:14px 0;padding:22px;border-radius:24px}
+.course span{font-size:3rem;line-height:1.3;font-weight:bold}.course b{font-size:1.3rem}
+.course.en{background:linear-gradient(135deg,#1d4ed8,#312e81)}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.group{background:#fff;border:1px solid #cfe6fb;border-radius:18px;margin:10px 0;box-shadow:0 3px 10px #0369c91a;overflow:hidden}
+.group summary{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;list-style:none}
+.group summary b{flex:1}.group summary small{color:var(--mut)}
+.group[open] summary{background:#e3f2ff}
+.item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid #e3f2ff}
+.item b{flex:1;font-size:.95rem}.item button{padding:6px 10px;font-size:.9rem}
+.item.done{background:#fffbea}.item small{color:var(--mut)}
+.em{font-size:1.5rem}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -100,14 +119,41 @@ const wordHtml=w=>C==="ar"?`<div class="ar" lang="ar">${w[0]}</div>`:`<div class
 const key=i=>C==="ar"?String(i):"en"+i;
 function el(html){app.innerHTML=html;scrollTo(0,0)}
 function on(id,f){document.getElementById(id).onclick=f}
+const G=[["💬", "كۈندىلىك سۆھبەت", [0, 25, 31, 37, 38, 59, 82, 99]], ["🔢", "سان ۋە ۋاقىت", [1, 5, 7, 8, 32, 33, 43, 58, 60, 61, 62, 98]], ["👨‍👩‍👧", "ئىنسان ۋە ئائىلە", [2, 9, 26, 28, 46, 47, 56, 81, 96]], ["🍽️", "يېمەك-ئىچمەك", [3, 12, 13, 21, 41, 42, 65, 66, 67, 68, 79]], ["🏠", "ئۆي ۋە تۇرمۇش", [10, 20, 35, 36, 40, 91, 94, 95]], ["🌿", "تەبىئەت ۋە ھايۋانلار", [14, 15, 24, 50, 51, 69, 70]], ["🧳", "شەھەر ۋە سەپەر", [4, 16, 17, 23, 30, 64, 71, 72, 76, 77, 78]], ["💼", "ئوقۇش، ئىش ۋە تېخنىكا", [11, 22, 29, 48, 49, 73, 74, 75, 87, 93, 97]], ["🏥", "سالامەتلىك ۋە تەنھەرىكەت", [18, 52, 53, 55, 80]], ["🕌", "دىن ۋە مەدەنىيەت", [39, 83, 84, 85, 86, 92]], ["📖", "تىل ئاساسلىرى", [6, 19, 27, 34, 44, 45, 54, 57, 63, 88, 89, 90]]];
+let user="",opened={};
+try{user=localStorage.getItem("muallim_user")||""}catch(e){}
+function register(){
+ el(`<div class="card center"><div class="ico">👤</div><h2>خۇش كەلدىڭىز!</h2><p class="mut">ئىسمىڭىزنى يېزىپ كىرىڭ</p><input id="name" class="field" maxlength="30" placeholder="ئىسمىڭىز"><p id="err" class="mut"></p><button id="go">تىزىملىتىپ كىرىش</button><p class="mut small">ئىسمىڭىز پەقەت مۇشۇ تېلېفوندىلا ساقلىنىدۇ.</p></div>`);
+ const inp=document.getElementById("name");
+ const go=()=>{const v=inp.value.trim();if(!v){document.getElementById("err").textContent="ئالدى بىلەن ئىسىم يېزىڭ";return}
+  user=v;try{localStorage.setItem("muallim_user",v)}catch(e){}portal()};
+ on("go",go);inp.onkeydown=ev=>{if(ev.key==="Enter")go()};
+}
+function portal(){
+ const count=p=>L.filter((_,i)=>done[p+i]!=null).length,a=count(""),b=count("en");
+ el(`<h2 class="center" id="hello"></h2><p class="mut">قايسى تىلنى ئۆگىنىسىز؟</p>
+ <button class="course" id="goar"><span>ع</span><b>ئەرەبچە ئۆگىنىش</b><small>${a} / 100 دەرس</small></button>
+ <button class="course en" id="goen"><span>A</span><b>ئىنگلىزچە ئۆگىنىش</b><small>${b} / 100 دەرس</small></button>
+ <p class="center"><button class="alt" id="out">ئىسىمنى ئالماشتۇرۇش</button></p>`);
+ document.getElementById("hello").textContent="ئەسسالامۇ ئەلەيكۇم، "+user+"!";
+ on("goar",()=>{C="ar";opened={};home()});on("goen",()=>{C="en";opened={};home()});on("out",register);
+}
+function row(i){
+ const d=done[key(i)];
+ return `<div class="item ${d!=null?"done":""}"><span class="em">${L[i][2]}</span><b>${L[i][0]}</b><small>${d!=null?"✔️ "+d+"%":""}</small><button id="s${i}">ئۆگىنىش</button><button class="alt" id="q${i}">سىناق</button></div>`;
+}
 function home(){
  const n=L.filter((_,i)=>done[key(i)]!=null).length;
- el(`<div class="row"><button id="car" class="${C==="ar"?"":"alt"}">ئەرەبچە</button><button id="cen" class="${C==="en"?"":"alt"}">ئىنگلىزچە</button></div>
- <div class="card"><div class="stats"><div><b>${n}</b>تاماملانغان</div><div><b>${L.length}</b>دەرس</div><div><b>${L.length*10}</b>سۆز</div></div><progress value="${n}" max="${L.length}"></progress></div><input id="search" type="search" placeholder="🔍 دەرس ئىزدەش..."><div class="grid">`+
- L.map((l,i)=>{const d=done[key(i)];return `<div class="tile ${d!=null?"done":""}"><div class="ico">${l[2]}</div><b>${i+1}. ${l[0]}</b><small>${d!=null?"✔️ "+d+"%":"10 سۆز"}</small><button id="s${i}">ئۆگىنىش</button><button class="alt" id="q${i}">سىناق</button></div>`}).join("")+"</div>");
+ el(`<div class="bar"><button class="alt" id="menu">‹ باش بەت</button><h2>${C==="ar"?"ئەرەبچە":"ئىنگلىزچە"}</h2></div>
+ <div class="card"><p class="mut">تاماملانغان: ${n} / ${L.length}</p><progress value="${n}" max="${L.length}"></progress></div>
+ <input id="search" class="field" type="search" placeholder="🔍 دەرس ئىزدەش...">`+
+ G.map((g,j)=>`<details class="group" id="g${j}" ${opened[j]?"open":""}><summary><span class="em">${g[0]}</span><b>${g[1]}</b><small>${g[2].filter(i=>done[key(i)]!=null).length} / ${g[2].length}</small></summary>${g[2].map(row).join("")}</details>`).join(""));
+ on("menu",portal);
+ const groups=[...document.querySelectorAll(".group")];
+ groups.forEach((d,j)=>d.ontoggle=()=>{if(!document.getElementById("search").value)opened[j]=d.open});
  document.getElementById("search").oninput=ev=>{const v=ev.target.value.trim();
-  document.querySelectorAll(".tile").forEach(t=>t.hidden=!t.querySelector("b").textContent.includes(v))};
- on("car",()=>{C="ar";home()});on("cen",()=>{C="en";home()});
+  groups.forEach((d,j)=>{let hit=0;d.querySelectorAll(".item").forEach(t=>{t.hidden=!t.querySelector("b").textContent.includes(v);if(!t.hidden)hit++});
+   d.hidden=!hit;d.open=v?true:!!opened[j]})};
  L.forEach((_,i)=>{on("s"+i,()=>study(i,0));on("q"+i,()=>quiz(i))});
 }
 function study(i,k){
@@ -141,7 +187,7 @@ function quiz(i){
   }));
  })();
 }
-home();
+user?portal():register();
 </script>
 </body>
 </html>
