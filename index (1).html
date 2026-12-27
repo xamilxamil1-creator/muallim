@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معلّم | Muallim</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--fg:#17302a;--mut:#667a74;--ac:#0f766e;--ok:#15803d;--no:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"UKIJ Tuz","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7}
+main{max-width:520px;margin:auto;padding:16px}
+h1{margin:8px 0;text-align:center}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
+button{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:var(--ac);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ar{font-size:2.2rem;direction:rtl;text-align:center}
+.mut{color:var(--mut);text-align:center}
+.center{text-align:center}
+.opt{display:block;width:100%;margin:8px 0;font-size:1.2rem}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--no);color:#fff}
+progress{width:100%;accent-color:var(--ac)}
+header{background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;border-radius:20px;padding:12px;text-align:center;margin-bottom:12px}
+header p{margin:0;opacity:.85}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:center;box-shadow:0 2px 10px #0002}
+.tile b{flex:1}.tile small{color:var(--mut)}.ico{font-size:2.4rem}
+
+:root{--bg:#eef7ff;--card:#fff;--fg:#0b2e4f;--mut:#4f6f8d;--ac:#0369c9}
+html{background:var(--bg)}
+body{background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#eef7ffd9,#eef7ffd9),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20200%22%20%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22%230099ff%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22100%22%20r%3D%2252%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22100%22%20r%3D%2243%22%20fill%3D%22%230099ff%22/%3E%3Cpolygon%20fill%3D%22%23fff%22%20points%3D%22148%2C100%20170%2C93%20170%2C70%20184%2C89%20206%2C81%20193%2C100%20206%2C119%20184%2C111%20170%2C130%20170%2C107%22/%3E%3C/svg%3E") center/cover}
+header{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20200%22%20%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22%230099ff%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22100%22%20r%3D%2252%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22100%22%20r%3D%2243%22%20fill%3D%22%230099ff%22/%3E%3Cpolygon%20fill%3D%22%23fff%22%20points%3D%22148%2C100%20170%2C93%20170%2C70%20184%2C89%20206%2C81%20193%2C100%20206%2C119%20184%2C111%20170%2C130%20170%2C107%22/%3E%3C/svg%3E") center/cover;aspect-ratio:3/2;border-radius:24px;border:4px solid #fff;box-shadow:0 6px 20px #0369c955;display:flex;flex-direction:column;justify-content:space-between;padding:8px;text-shadow:0 1px 6px #00325f}
+header h1{margin:0}
+.card,.tile{border:1px solid #cfe6fb;box-shadow:0 4px 14px #0369c922}
+.ico{background:#e3f2ff;border-radius:50%;width:64px;height:64px;line-height:64px;margin:auto;font-size:2rem}
+button{box-shadow:0 2px 6px #0369c933}
+button.alt{background:#fff}
+</style>
+</head>
+<body>
+<main>
+<header><h1>📚 مۇئەللىم</h1><p>ئەرەبچە ۋە ئىنگلىزچە ئۆگىنىڭ</p></header>
+<div id="app"></div>
+<p id="note" class="mut"></p>
+</main>
+<script>
+// [ئەرەبچە, ئۇيغۇرچە, English]
+const L=[["سالاملىشىش", [["السَّلَامُ عَلَيْكُمْ", "ئەسسالامۇ ئەلەيكۇم", "Peace be upon you"], ["وَعَلَيْكُمُ السَّلَام", "ۋە ئەلەيكۇم ئەسسالام", "And peace be upon you"], ["مَرْحَبًا", "ياخشىمۇسىز", "Hello"], ["صَبَاحُ الْخَيْر", "خەيرلىك ئەتىگەن", "Good morning"], ["مَسَاءُ الْخَيْر", "خەيرلىك كەچ", "Good evening"], ["كَيْفَ حَالُكَ؟", "ئەھۋالىڭىز قانداق؟", "How are you?"], ["أَنَا بِخَيْر", "مەن ياخشى", "I am fine"], ["شُكْرًا", "رەھمەت", "Thank you"], ["عَفْوًا", "ئەرزىمەيدۇ", "You are welcome"], ["مَعَ السَّلَامَة", "خەير خوش", "Goodbye"]], "👋"], ["سانلار 1-10", [["وَاحِد", "بىر", "One"], ["اِثْنَان", "ئىككى", "Two"], ["ثَلَاثَة", "ئۈچ", "Three"], ["أَرْبَعَة", "تۆت", "Four"], ["خَمْسَة", "بەش", "Five"], ["سِتَّة", "ئالتە", "Six"], ["سَبْعَة", "يەتتە", "Seven"], ["ثَمَانِيَة", "سەككىز", "Eight"], ["تِسْعَة", "توققۇز", "Nine"], ["عَشَرَة", "ئون", "Ten"]], "🔢"], ["ئائىلە", [["أَب", "دادا", "Father"], ["أُمّ", "ئانا", "Mother"], ["اِبْن", "ئوغۇل", "Son"], ["بِنْت", "قىز", "Daughter"], ["أَخ", "ئاكا-ئۇكا", "Brother"], ["أُخْت", "ئاچا-سىڭىل", "Sister"], ["جَدّ", "بوۋا", "Grandfather"], ["جَدَّة", "موما", "Grandmother"], ["زَوْج", "ئەر", "Husband"], ["زَوْجَة", "ئايال", "Wife"]], "👨‍👩‍👧"], ["يېمەك-ئىچمەك", [["خُبْز", "نان", "Bread"], ["مَاء", "سۇ", "Water"], ["شَاي", "چاي", "Tea"], ["لَحْم", "گۆش", "Meat"], ["أَرُزّ", "گۈرۈچ", "Rice"], ["حَلِيب", "سۈت", "Milk"], ["بَيْض", "تۇخۇم", "Eggs"], ["مِلْح", "تۇز", "Salt"], ["سُكَّر", "شېكەر", "Sugar"], ["زَيْت", "ياغ", "Oil"]], "🍞"], ["بازاردا", [["سُوق", "بازار", "Market"], ["دُكَّان", "دۇكان", "Shop"], ["بِكَمْ هٰذَا؟", "بۇ قانچە پۇل؟", "How much is this?"], ["غَالٍ", "قىممەت", "Expensive"], ["رَخِيص", "ئەرزان", "Cheap"], ["أُرِيدُ هٰذَا", "ماڭا بۇ لازىم", "I want this"], ["نُقُود", "پۇل", "Money"], ["كِيلُو", "كىلو", "Kilo"], ["كِيس", "خالتا", "Bag"], ["اَلْحِسَاب", "ھېساب", "The bill"]], "🛒"], ["چوڭ سانلار", [["أَحَدَ عَشَرَ", "ئون بىر", "Eleven"], ["اِثْنَا عَشَرَ", "ئون ئىككى", "Twelve"], ["عِشْرُون", "يىگىرمە", "Twenty"], ["ثَلَاثُون", "ئوتتۇز", "Thirty"], ["أَرْبَعُون", "قىرىق", "Forty"], ["خَمْسُون", "ئەللىك", "Fifty"], ["سِتُّون", "ئاتمىش", "Sixty"], ["مِائَة", "يۈز", "One hundred"], ["أَلْف", "مىڭ", "One thousand"], ["مِلْيُون", "مىليون", "One million"]], "💯"], ["رەڭلەر", [["أَبْيَض", "ئاق", "White"], ["أَسْوَد", "قارا", "Black"], ["أَحْمَر", "قىزىل", "Red"], ["أَخْضَر", "يېشىل", "Green"], ["أَزْرَق", "كۆك", "Blue"], ["أَصْفَر", "سېرىق", "Yellow"], ["بُنِّيّ", "قوڭۇر", "Brown"], ["رَمَادِيّ", "كۈلرەڭ", "Gray"], ["وَرْدِيّ", "ھالرەڭ", "Pink"], ["بُرْتُقَالِيّ", "قىزغۇچ سېرىق", "Orange"]], "🎨"], ["ھەپتە كۈنلىرى", [["اَلْإِثْنَيْن", "دۈشەنبە", "Monday"], ["اَلثُّلَاثَاء", "سەيشەنبە", "Tuesday"], ["اَلْأَرْبِعَاء", "چارشەنبە", "Wednesday"], ["اَلْخَمِيس", "پەيشەنبە", "Thursday"], ["اَلْجُمُعَة", "جۈمە", "Friday"], ["اَلسَّبْت", "شەنبە", "Saturday"], ["اَلْأَحَد", "يەكشەنبە", "Sunday"], ["يَوْم", "كۈن", "Day"], ["أُسْبُوع", "ھەپتە", "Week"], ["عُطْلَة", "دەم ئېلىش", "Holiday"]], "📅"], ["ۋاقىت", [["اَلْيَوْم", "بۈگۈن", "Today"], ["غَدًا", "ئەتە", "Tomorrow"], ["أَمْس", "تۈنۈگۈن", "Yesterday"], ["اَلْآن", "ھازىر", "Now"], ["صَبَاح", "ئەتىگەن", "Morning"], ["ظُهْر", "چۈش", "Noon"], ["مَسَاء", "كەچ", "Evening"], ["لَيْل", "كېچە", "Night"], ["سَاعَة", "سائەت", "Hour"], ["دَقِيقَة", "مىنۇت", "Minute"]], "⏰"], ["بەدەن ئەزالىرى", [["رَأْس", "باش", "Head"], ["عَيْن", "كۆز", "Eye"], ["أُذُن", "قۇلاق", "Ear"], ["أَنْف", "بۇرۇن", "Nose"], ["فَم", "ئېغىز", "Mouth"], ["سِنّ", "چىش", "Tooth"], ["يَد", "قول", "Hand"], ["رِجْل", "پۇت", "Leg"], ["قَلْب", "يۈرەك", "Heart"], ["بَطْن", "قورساق", "Stomach"]], "🧍"], ["ئۆي", [["بَيْت", "ئۆي", "House"], ["بَاب", "ئىشىك", "Door"], ["نَافِذَة", "دېرىزە", "Window"], ["غُرْفَة", "ھۇجرا", "Room"], ["مَطْبَخ", "ئاشخانا", "Kitchen"], ["حَمَّام", "مۇنچا", "Bathroom"], ["سَرِير", "كارىۋات", "Bed"], ["كُرْسِيّ", "ئورۇندۇق", "Chair"], ["طَاوِلَة", "ئۈستەل", "Table"], ["مِفْتَاح", "ئاچقۇچ", "Key"]], "🏠"], ["مەكتەپ", [["مَدْرَسَة", "مەكتەپ", "School"], ["مُعَلِّم", "ئوقۇتقۇچى", "Teacher"], ["طَالِب", "ئوقۇغۇچى", "Student"], ["كِتَاب", "كىتاب", "Book"], ["قَلَم", "قەلەم", "Pen"], ["دَفْتَر", "دەپتەر", "Notebook"], ["دَرْس", "دەرس", "Lesson"], ["صَفّ", "سىنىپ", "Class"], ["اِمْتِحَان", "ئىمتىھان", "Exam"], ["سُؤَال", "سوئال", "Question"]], "🏫"], ["مېۋىلەر", [["تُفَّاح", "ئالما", "Apple"], ["عِنَب", "ئۈزۈم", "Grapes"], ["مَوْز", "بانان", "Banana"], ["بُرْتُقَال", "ئاپېلسىن", "Orange"], ["بَطِّيخ", "تاۋۇز", "Watermelon"], ["رُمَّان", "ئانار", "Pomegranate"], ["خَوْخ", "شاپتۇل", "Peach"], ["مِشْمِش", "ئۆرۈك", "Apricot"], ["تِين", "ئەنجۈر", "Fig"], ["تَمْر", "خورما", "Dates"]], "🍎"], ["كۆكتاتلار", [["طَمَاطِم", "پەمىدۇر", "Tomato"], ["بَطَاطَا", "ياڭيۇ", "Potato"], ["بَصَل", "پىياز", "Onion"], ["ثُوم", "سامساق", "Garlic"], ["جَزَر", "سەۋزە", "Carrot"], ["خِيَار", "تەرخەمەك", "Cucumber"], ["فِلْفِل", "لازا", "Pepper"], ["بَاذِنْجَان", "پىدىگەن", "Eggplant"], ["مَلْفُوف", "بەسەي", "Cabbage"], ["خَضْرَاوَات", "كۆكتاتلار", "Vegetables"]], "🥕"], ["ھايۋانلار", [["قِطّ", "مۈشۈك", "Cat"], ["كَلْب", "ئىت", "Dog"], ["حِصَان", "ئات", "Horse"], ["بَقَرَة", "كالا", "Cow"], ["خَرُوف", "قوي", "Sheep"], ["جَمَل", "تۆگە", "Camel"], ["دَجَاجَة", "توخۇ", "Chicken"], ["طَائِر", "قۇش", "Bird"], ["سَمَك", "بېلىق", "Fish"], ["أَسَد", "شىر", "Lion"]], "🐑"], ["ھاۋا رايى", [["شَمْس", "قۇياش", "Sun"], ["قَمَر", "ئاي", "Moon"], ["مَطَر", "يامغۇر", "Rain"], ["ثَلْج", "قار", "Snow"], ["رِيح", "شامال", "Wind"], ["سَحَاب", "بۇلۇت", "Cloud"], ["حَارّ", "ئىسسىق", "Hot"], ["بَارِد", "سوغۇق", "Cold"], ["سَمَاء", "ئاسمان", "Sky"], ["اَلطَّقْس", "ھاۋا رايى", "Weather"]], "☀️"], ["قاتناش", [["سَيَّارَة", "ماشىنا", "Car"], ["حَافِلَة", "ئاپتوبۇس", "Bus"], ["قِطَار", "پويىز", "Train"], ["طَائِرَة", "ئايروپىلان", "Airplane"], ["دَرَّاجَة", "ۋېلىسىپىت", "Bicycle"], ["سَفِينَة", "پاراخوت", "Ship"], ["مَحَطَّة", "بېكەت", "Station"], ["مَطَار", "ئايرودروم", "Airport"], ["تَذْكِرَة", "بېلەت", "Ticket"], ["طَرِيق", "يول", "Road"]], "🚌"], ["يول سوراش", [["أَيْنَ؟", "قەيەردە؟", "Where?"], ["هُنَا", "بۇ يەردە", "Here"], ["هُنَاكَ", "ئۇ يەردە", "There"], ["يَمِين", "ئوڭ", "Right"], ["يَسَار", "سول", "Left"], ["أَمَام", "ئالدى", "Front"], ["خَلْف", "كەينى", "Behind"], ["قَرِيب", "يېقىن", "Near"], ["بَعِيد", "يىراق", "Far"], ["مُبَاشَرَةً", "ئۇدۇل", "Straight"]], "🧭"], ["دوختۇرخانا", [["طَبِيب", "دوختۇر", "Doctor"], ["مُسْتَشْفَى", "دوختۇرخانا", "Hospital"], ["مَرِيض", "بىمار", "Patient"], ["دَوَاء", "دورا", "Medicine"], ["صَيْدَلِيَّة", "دورىخانا", "Pharmacy"], ["أَلَم", "ئاغرىق", "Pain"], ["حُمَّى", "قىزىتما", "Fever"], ["سُعَال", "يۆتەل", "Cough"], ["سَاعِدْنِي", "ماڭا ياردەم قىلىڭ", "Help me"], ["صِحَّة", "سالامەتلىك", "Health"]], "🏥"], ["كۈندىلىك ھەرىكەتلەر", [["يَأْكُلُ", "يېمەك", "To eat"], ["يَشْرَبُ", "ئىچمەك", "To drink"], ["يَنَامُ", "ئۇخلىماق", "To sleep"], ["يَذْهَبُ", "بارماق", "To go"], ["يَأْتِي", "كەلمەك", "To come"], ["يَقْرَأُ", "ئوقۇماق", "To read"], ["يَكْتُبُ", "يازماق", "To write"], ["يَعْمَلُ", "ئىشلىمەك", "To work"], ["يَتَكَلَّمُ", "سۆزلىمەك", "To speak"], ["يَتَعَلَّمُ", "ئۆگەنمەك", "To learn"]], "🏃"], ["كىيىم-كېچەك", [["قَمِيص", "كۆڭلەك", "Shirt"], ["بَنْطَلُون", "ئىشتان", "Trousers"], ["فُسْتَان", "ئاياللار كۆڭلىكى", "Dress"], ["حِذَاء", "ئاياغ", "Shoes"], ["جَوَارِب", "پايپاق", "Socks"], ["قُبَّعَة", "شەپكە", "Hat"], ["مِعْطَف", "پەلتو", "Coat"], ["قُفَّاز", "پەلەي", "Gloves"], ["حِزَام", "تاسما", "Belt"], ["مَلَابِس", "كىيىم", "Clothes"]], "👕"], ["ئاشخانا بۇيۇملىرى", [["قِدْر", "قازان", "Pot"], ["مِقْلَاة", "تاۋا", "Frying pan"], ["صَحْن", "تەخسە", "Plate"], ["كُوب", "ئىستاكان", "Cup"], ["مِلْعَقَة", "قوشۇق", "Spoon"], ["شَوْكَة", "ۋىلكا", "Fork"], ["سِكِّين", "پىچاق", "Knife"], ["ثَلَّاجَة", "توڭلاتقۇ", "Refrigerator"], ["فُرْن", "تونۇر", "Oven"], ["إِبْرِيق", "چەينەك", "Kettle"]], "🍳"], ["كەسىپلەر", [["مُهَنْدِس", "ئىنژېنېر", "Engineer"], ["تَاجِر", "سودىگەر", "Merchant"], ["فَلَّاح", "دېھقان", "Farmer"], ["نَجَّار", "ياغاچچى", "Carpenter"], ["خَيَّاط", "سەيپۇڭ", "Tailor"], ["طَبَّاخ", "ئاشپەز", "Cook"], ["سَائِق", "شوپۇر", "Driver"], ["خَبَّاز", "ناۋاي", "Baker"], ["حَلَّاق", "ساتىراش", "Barber"], ["مُمَرِّضَة", "سېستىرا", "Nurse"]], "💼"], ["شەھەر", [["مَدِينَة", "شەھەر", "City"], ["قَرْيَة", "يېزا", "Village"], ["شَارِع", "كوچا", "Street"], ["مَسْجِد", "مەسچىت", "Mosque"], ["مَصْرِف", "بانكا", "Bank"], ["مَطْعَم", "ئاشخانا", "Restaurant"], ["فُنْدُق", "مېھمانخانا", "Hotel"], ["حَدِيقَة", "باغچا", "Park"], ["جِسْر", "كۆۋرۈك", "Bridge"], ["مَكْتَبَة", "كۇتۇپخانا", "Library"]], "🏙️"], ["تەبىئەت", [["جَبَل", "تاغ", "Mountain"], ["نَهْر", "دەريا", "River"], ["بَحْر", "دېڭىز", "Sea"], ["بُحَيْرَة", "كۆل", "Lake"], ["شَجَرَة", "دەرەخ", "Tree"], ["زَهْرَة", "گۈل", "Flower"], ["صَحْرَاء", "چۆل", "Desert"], ["غَابَة", "ئورمان", "Forest"], ["حَجَر", "تاش", "Stone"], ["أَرْض", "يەر", "Earth"]], "🌳"], ["سوئال سۆزلىرى", [["مَا؟", "نېمە؟", "What?"], ["مَنْ؟", "كىم؟", "Who?"], ["مَتَى؟", "قاچان؟", "When?"], ["لِمَاذَا؟", "نېمە ئۈچۈن؟", "Why?"], ["كَيْفَ؟", "قانداق؟", "How?"], ["كَمْ؟", "قانچە؟", "How many?"], ["أَيّ؟", "قايسى؟", "Which?"], ["مِنْ أَيْنَ؟", "قەيەردىن؟", "From where?"], ["إِلَى أَيْنَ؟", "قەيەرگە؟", "Where to?"], ["هَلْ فَهِمْتَ؟", "چۈشەندىڭىزمۇ؟", "Did you understand?"]], "❓"], ["ئالماشلار", [["أَنَا", "مەن", "I"], ["أَنْتَ", "سەن", "You"], ["هُوَ", "ئۇ (ئەر)", "He"], ["هِيَ", "ئۇ (ئايال)", "She"], ["نَحْنُ", "بىز", "We"], ["أَنْتُمْ", "سىلەر", "You all"], ["هُمْ", "ئۇلار", "They"], ["هٰذَا", "بۇ", "This"], ["ذٰلِكَ", "ئاۋۇ", "That"], ["كُلُّنَا", "ھەممىمىز", "All of us"]], "🙋"], ["قارشى مەنىلىك سۈپەتلەر", [["كَبِير", "چوڭ", "Big"], ["صَغِير", "كىچىك", "Small"], ["طَوِيل", "ئۇزۇن", "Long"], ["قَصِير", "قىسقا", "Short"], ["جَدِيد", "يېڭى", "New"], ["قَدِيم", "كونا", "Old"], ["جَيِّد", "ياخشى", "Good"], ["سَيِّئ", "ناچار", "Bad"], ["سَرِيع", "تېز", "Fast"], ["بَطِيء", "ئاستا", "Slow"]], "⚖️"], ["ھېسسىياتلار", [["سَعِيد", "خۇشال", "Happy"], ["حَزِين", "خاپا", "Sad"], ["غَاضِب", "ئاچچىقلانغان", "Angry"], ["خَائِف", "قورققان", "Afraid"], ["مُتْعَب", "چارچىغان", "Tired"], ["جَائِع", "قورسىقى ئاچ", "Hungry"], ["عَطْشَان", "ئۇسسىغان", "Thirsty"], ["مُتَفَاجِئ", "ھەيران", "Surprised"], ["مُطْمَئِنّ", "خاتىرجەم", "Calm"], ["مَشْغُول", "ئالدىراش", "Busy"]], "😊"], ["تېلېفون ۋە تور", [["هَاتِف", "تېلېفون", "Phone"], ["رِسَالَة", "ئۇچۇر", "Message"], ["رَقْم", "نومۇر", "Number"], ["إِنْتَرْنِت", "تور", "Internet"], ["حَاسُوب", "كومپيۇتېر", "Computer"], ["صُورَة", "رەسىم", "Picture"], ["كَلِمَةُ السِّرّ", "پارول", "Password"], ["شَاحِن", "توك قاچىلىغۇچ", "Charger"], ["تَطْبِيق", "ئەپ", "App"], ["اِتَّصِلْ بِي", "ماڭا تېلېفون قىلىڭ", "Call me"]], "📱"], ["سەپەر", [["سَفَر", "سەپەر", "Travel"], ["جَوَازُ السَّفَر", "پاسپورت", "Passport"], ["تَأْشِيرَة", "ۋىزا", "Visa"], ["حَقِيبَة", "سومكا", "Suitcase"], ["خَرِيطَة", "خەرىتە", "Map"], ["حُدُود", "چېگرا", "Border"], ["حَجْز", "زاكاز", "Reservation"], ["وُصُول", "يېتىپ كېلىش", "Arrival"], ["مُغَادَرَة", "يولغا چىقىش", "Departure"], ["سَائِح", "ساياھەتچى", "Tourist"]], "✈️"], ["ئەدەپ سۆزلىرى", [["مِنْ فَضْلِكَ", "مەرھەمەت قىلىپ", "Please"], ["آسِف", "كەچۈرۈڭ", "Sorry"], ["تَفَضَّلْ", "قېنى مەرھەمەت", "Here you are"], ["أَهْلًا وَسَهْلًا", "خۇش كەلدىڭىز", "Welcome"], ["مَبْرُوك", "مۇبارەك بولسۇن", "Congratulations"], ["بِالتَّوْفِيق", "ئۇتۇق تىلەيمەن", "Good luck"], ["نَعَمْ", "ھەئە", "Yes"], ["لَا", "ياق", "No"], ["إِنْ شَاءَ اللّٰه", "ئىنشائاللاھ", "God willing"], ["اَلْحَمْدُ لِلّٰه", "ئەلھەمدۇلىللاھ", "Praise be to God"]], "🤝"], ["ئايلار", [["يَنَايِر", "يانۋار", "January"], ["فِبْرَايِر", "فېۋرال", "February"], ["مَارِس", "مارت", "March"], ["أَبْرِيل", "ئاپرېل", "April"], ["مَايُو", "ماي", "May"], ["يُونْيُو", "ئىيۇن", "June"], ["يُولْيُو", "ئىيۇل", "July"], ["أَغُسْطُس", "ئاۋغۇست", "August"], ["سِبْتَمْبِر", "سېنتەبىر", "September"], ["أُكْتُوبَر", "ئۆكتەبىر", "October"]], "🗓️"], ["پەسىل ۋە كالېندار", [["نُوفَمْبِر", "نويابىر", "November"], ["دِيسَمْبِر", "دېكابىر", "December"], ["رَبِيع", "ئەتىياز", "Spring"], ["صَيْف", "ياز", "Summer"], ["خَرِيف", "كۈز", "Autumn"], ["شِتَاء", "قىش", "Winter"], ["شَهْر", "ئاي (ۋاقىت)", "Month"], ["سَنَة", "يىل", "Year"], ["فَصْل", "پەسىل", "Season"], ["تَارِيخ", "چېسلا", "Date"]], "🍂"], ["ھەرىكەتلەر 2", [["يَرَى", "كۆرمەك", "To see"], ["يَسْمَعُ", "ئاڭلىماق", "To hear"], ["يَمْشِي", "ماڭماق", "To walk"], ["يَجْلِسُ", "ئولتۇرماق", "To sit"], ["يَقِفُ", "تۇرماق", "To stand"], ["يَشْتَرِي", "سېتىۋالماق", "To buy"], ["يَبِيعُ", "ساتماق", "To sell"], ["يُعْطِي", "بەرمەك", "To give"], ["يَأْخُذُ", "ئالماق", "To take"], ["يُحِبُّ", "ياخشى كۆرمەك", "To love"]], "🏃"], ["تازىلىق", [["صَابُون", "سوپۇن", "Soap"], ["مِنْشَفَة", "لۆڭگە", "Towel"], ["فُرْشَاة", "چوتكا", "Brush"], ["مَعْجُونُ الْأَسْنَان", "چىش پاستىسى", "Toothpaste"], ["مِرْآة", "ئەينەك", "Mirror"], ["مُشْط", "تاغاق", "Comb"], ["يَغْسِلُ", "يۇماق", "To wash"], ["يُنَظِّفُ", "تازىلىماق", "To clean"], ["نَظِيف", "پاكىز", "Clean"], ["وَسِخ", "مەينەت", "Dirty"]], "🧼"], ["ئەسۋابلار", [["مِطْرَقَة", "بولقا", "Hammer"], ["مِسْمَار", "مىخ", "Nail"], ["مِنْشَار", "ھەرە", "Saw"], ["مِفَكّ", "ئەتىۋىركا", "Screwdriver"], ["مِقَصّ", "قايچا", "Scissors"], ["إِبْرَة", "يىڭنە", "Needle"], ["خَيْط", "يىپ", "Thread"], ["حَبْل", "ئارغامچا", "Rope"], ["سُلَّم", "شوتا", "Ladder"], ["مِصْبَاح", "چىراغ", "Lamp"]], "🧰"], ["دۇكاندا سۆزلىشىش", [["أُرِيدُ أَنْ أَشْتَرِي", "سېتىۋالماقچىمەن", "I want to buy"], ["هَلْ عِنْدَكُمْ خُبْز؟", "نان بارمۇ؟", "Do you have bread?"], ["أَعْطِنِي وَاحِدًا", "ماڭا بىرنى بېرىڭ", "Give me one"], ["هٰذَا كَثِير", "بۇ بەك جىق", "This is too much"], ["هَلْ يُوجَدُ أَرْخَص؟", "ئەرزانراقى بارمۇ؟", "Is there a cheaper one?"], ["أَكْبَر", "چوڭراق", "Bigger"], ["أَصْغَر", "كىچىكرەك", "Smaller"], ["لَا أُرِيد", "خالىمايمەن", "I do not want it"], ["تَفَضَّلِ النُّقُود", "مانا پۇل", "Here is the money"], ["أَيْنَ الْبَاقِي؟", "قايتۇرما پۇل قېنى؟", "Where is my change?"]], "🗣️"], ["تونۇشۇش", [["مَا اسْمُكَ؟", "ئىسمىڭىز نېمە؟", "What is your name?"], ["اِسْمِي أَحْمَد", "ئىسمىم ئەھمەد", "My name is Ahmed"], ["كَمْ عُمْرُكَ؟", "قانچە ياشقا كىردىڭىز؟", "How old are you?"], ["مِنْ أَيْنَ أَنْتَ؟", "قەيەرلىك سىز؟", "Where are you from?"], ["أَنَا أُوِيغُورِيّ", "مەن ئۇيغۇر", "I am Uyghur"], ["أَيْنَ تَسْكُنُ؟", "قەيەردە ئولتۇرىسىز؟", "Where do you live?"], ["مَاذَا تَعْمَلُ؟", "نېمە ئىش قىلىسىز؟", "What do you do?"], ["تَشَرَّفْنَا", "تونۇشقىنىمىزغا خۇشالمەن", "Nice to meet you"], ["لَا أَفْهَم", "چۈشەنمىدىم", "I do not understand"], ["تَكَلَّمْ بِبُطْء", "ئاستاراق سۆزلەڭ", "Speak slowly"]], "💬"], ["ئىبادەت سۆزلىرى", [["صَلَاة", "ناماز", "Prayer"], ["صَوْم", "روزا", "Fasting"], ["زَكَاة", "زاكات", "Charity"], ["حَجّ", "ھەج", "Pilgrimage"], ["اَلْقُرْآن", "قۇرئان", "The Quran"], ["دُعَاء", "دۇئا", "Supplication"], ["وُضُوء", "تاھارەت", "Ablution"], ["أَذَان", "ئەزان", "Call to prayer"], ["عِيد", "ھېيت", "Eid"], ["رَمَضَان", "رامىزان", "Ramadan"]], "🕌"]];
+const A={};
+let done={},C="ar";
+try{done=JSON.parse(localStorage.getItem("muallim")||"{}")}catch(e){}
+const app=document.getElementById("app");
+function save(){try{localStorage.setItem("muallim",JSON.stringify(done))}catch(e){}}
+const player=new Audio();
+function note(m){const n=document.getElementById("note");if(n)n.textContent=m}
+function embedded(key){
+ const file="audio"+(Math.floor(parseInt(key.slice(2))/10)+1)+".js";
+ const go=()=>{player.src="data:audio/mpeg;base64,"+A[key];
+  player.play().then(()=>note("")).catch(err=>note("خاتالىق: "+err.name))};
+ if(A[key])return go();
+ note("ئاۋاز يۈكلىنىۋاتىدۇ...");
+ const sc=document.createElement("script");sc.src=file;sc.onload=go;
+ sc.onerror=()=>{sc.remove();note(file+" تېپىلمىدى")};
+ document.body.appendChild(sc);
+}
+let wait,utter;
+function play(key){
+ clearTimeout(wait);player.pause();
+ const s=window.speechSynthesis;if(s)s.cancel();
+ if(!s||key.startsWith("ug"))return embedded(key);
+ const [i,k]=key.slice(2).split("_"),en=key.startsWith("en");
+ utter=new SpeechSynthesisUtterance(L[i][1][k][en?2:0]);
+ utter.lang=en?"en-US":"ar-SA";utter.rate=.8;
+ utter.onstart=()=>{clearTimeout(wait);note("")};
+ const fallback=()=>{clearTimeout(wait);utter.onstart=utter.onerror=null;s.cancel();embedded(key)};
+ utter.onerror=fallback;
+ wait=setTimeout(fallback,2000);
+ s.speak(utter);
+}
+const word=w=>C==="ar"?w[0]:w[2];
+const wordHtml=w=>C==="ar"?`<div class="ar" lang="ar">${w[0]}</div>`:`<div class="ar" lang="en" dir="ltr">${w[2]}</div>`;
+const key=i=>C==="ar"?String(i):"en"+i;
+function el(html){app.innerHTML=html;scrollTo(0,0)}
+function on(id,f){document.getElementById(id).onclick=f}
+function home(){
+ const n=L.filter((_,i)=>done[key(i)]!=null).length;
+ el(`<div class="row"><button id="car" class="${C==="ar"?"":"alt"}">ئەرەبچە</button><button id="cen" class="${C==="en"?"":"alt"}">ئىنگلىزچە</button></div>
+ <div class="card center">تاماملانغان دەرس: ${n} / ${L.length}<progress value="${n}" max="${L.length}"></progress></div><div class="grid">`+
+ L.map((l,i)=>{const d=done[key(i)];return `<div class="tile"><div class="ico">${l[2]}</div><b>${i+1}. ${l[0]}</b><small>${d!=null?"✔️ "+d+"%":"10 سۆز"}</small><button id="s${i}">ئۆگىنىش</button><button class="alt" id="q${i}">سىناق</button></div>`}).join("")+"</div>");
+ on("car",()=>{C="ar";home()});on("cen",()=>{C="en";home()});
+ L.forEach((_,i)=>{on("s"+i,()=>study(i,0));on("q"+i,()=>quiz(i))});
+}
+function study(i,k){
+ const w=L[i][1];
+ el(`<div class="card center"><p class="mut">${L[i][0]} — ${k+1}/${w.length}</p>${wordHtml(w[k])}<h2>${w[k][1]}</h2><div class="row"><button id="say">🔊 ${C==="ar"?"ئەرەبچە":"ئىنگلىزچە"}</button><button class="alt" id="sayug">🔊 ئۇيغۇرچە</button></div></div>
+ <div class="row">${k?'<button class="alt" id="prev">ئالدىنقى</button>':""}<button id="next">${k<w.length-1?"كېيىنكى":"سىناققا ئۆتۈش"}</button><button class="alt" id="back">باش بەت</button></div>`);
+ on("say",()=>play(C+i+"_"+k));on("sayug",()=>play("ug"+i+"_"+k));on("back",home);
+ if(k)on("prev",()=>study(i,k-1));
+ on("next",()=>k<w.length-1?study(i,k+1):quiz(i));
+}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quiz(i){
+ const all=L[i][1],qs=mix(all);let k=0,score=0;
+ (function ask(){
+  if(k===qs.length){
+   const p=Math.round(score/qs.length*100);
+   if(p>=70){done[key(i)]=Math.max(done[key(i)]||0,p);save()}
+   el(`<div class="card center"><h2>${p}%</h2><p>${score} / ${qs.length} توغرا</p><p>${p>=70?"ئاپىرىن! 🎉":"70% كە يەتكۈچە قايتا سىناڭ"}</p><div class="row"><button id="again">قايتا سىناش</button><button class="alt" id="back">باش بەت</button></div></div>`);
+   on("again",()=>quiz(i));on("back",home);return;
+  }
+  const q=qs[k],opts=mix([q,...mix(all.filter(x=>x!==q)).slice(0,3)]);
+  el(`<div class="card"><p class="mut">${k+1}/${qs.length}</p>${wordHtml(q)}<div class="row"><button id="say">🔊 ئاڭلاش</button></div>${opts.map((o,n)=>`<button class="alt opt" id="o${n}">${o[1]}</button>`).join("")}</div><div class="row"><button class="alt" id="back">باش بەت</button></div>`);
+  let answered=false,timer;
+  on("say",()=>play(C+i+"_"+all.indexOf(q)));
+  on("back",()=>{clearTimeout(timer);home()});
+  opts.forEach((o,n)=>on("o"+n,()=>{
+   if(answered)return;answered=true;
+   if(o===q)score++;else document.getElementById("o"+n).classList.add("no");
+   document.getElementById("o"+opts.indexOf(q)).classList.add("ok");
+   timer=setTimeout(()=>{k++;ask()},1100);
+  }));
+ })();
+}
+home();
+</script>
+</body>
+</html>
