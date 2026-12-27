@@ -41,10 +41,10 @@ let done={};
 try{done=JSON.parse(localStorage.getItem("muallim")||"{}")}catch(e){}
 const app=document.getElementById("app");
 function save(){try{localStorage.setItem("muallim",JSON.stringify(done))}catch(e){}}
-function speak(t){
+function speak(t,lang){
  if(!window.speechSynthesis){alert("بۇ تېلېفون ئاۋازنى قوللىمايدۇ");return}
  speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u);
+ const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.8;speechSynthesis.speak(u);
 }
 function el(html){app.innerHTML=html;scrollTo(0,0)}
 function on(id,f){document.getElementById(id).onclick=f}
@@ -56,9 +56,9 @@ function home(){
 }
 function study(i,k){
  const w=L[i][1],[a,u,e]=w[k];
- el(`<div class="card center"><p class="mut">${L[i][0]} — ${k+1}/${w.length}</p><div class="ar" lang="ar">${a}</div><h2>${u}</h2><p class="mut" dir="ltr">${e}</p><button id="say">🔊 ئاڭلاش</button></div>
+ el(`<div class="card center"><p class="mut">${L[i][0]} — ${k+1}/${w.length}</p><div class="ar" lang="ar">${a}</div><h2>${u}</h2><p class="mut" dir="ltr">${e}</p><div class="row"><button id="say">🔊 ئەرەبچە</button><button class="alt" id="sayen">🔊 English</button></div></div>
  <div class="row">${k?'<button class="alt" id="prev">ئالدىنقى</button>':""}<button id="next">${k<w.length-1?"كېيىنكى":"سىناققا ئۆتۈش"}</button><button class="alt" id="back">باش بەت</button></div>`);
- on("say",()=>speak(a));on("back",home);
+ on("say",()=>speak(a,"ar-SA"));on("sayen",()=>speak(e,"en-US"));on("back",home);
  if(k)on("prev",()=>study(i,k-1));
  on("next",()=>k<w.length-1?study(i,k+1):quiz(i));
 }
