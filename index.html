@@ -177,21 +177,53 @@ function on(id,f){document.getElementById(id).onclick=f}
 const G=[["💬", "كۈندىلىك سۆھبەت", [0, 25, 31, 37, 38, 59, 82, 99]], ["🔢", "سان ۋە ۋاقىت", [1, 5, 7, 8, 32, 33, 43, 58, 60, 61, 62, 98]], ["👨‍👩‍👧", "ئىنسان ۋە ئائىلە", [2, 9, 26, 28, 46, 47, 56, 81, 96]], ["🍽️", "يېمەك-ئىچمەك", [3, 12, 13, 21, 41, 42, 65, 66, 67, 68, 79]], ["🏠", "ئۆي ۋە تۇرمۇش", [10, 20, 35, 36, 40, 91, 94, 95]], ["🌿", "تەبىئەت ۋە ھايۋانلار", [14, 15, 24, 50, 51, 69, 70]], ["🧳", "شەھەر ۋە سەپەر", [4, 16, 17, 23, 30, 64, 71, 72, 76, 77, 78]], ["💼", "ئوقۇش، ئىش ۋە تېخنىكا", [11, 22, 29, 48, 49, 73, 74, 75, 87, 93, 97]], ["🏥", "سالامەتلىك ۋە تەنھەرىكەت", [18, 52, 53, 55, 80]], ["🕌", "دىن ۋە مەدەنىيەت", [39, 83, 84, 85, 86, 92]], ["📖", "تىل ئاساسلىرى", [6, 19, 27, 34, 44, 45, 54, 57, 63, 88, 89, 90]]];
 let user="",opened={};
 try{user=localStorage.getItem("muallim_user")||""}catch(e){}
+let acc=null;
+try{acc=JSON.parse(localStorage.getItem("muallim_acc"))}catch(e){}
+const val=id=>document.getElementById(id).value;
+const fail=m=>{document.getElementById("err").textContent=m};
+async function hash(pw,salt){
+ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+const enter=(id,f)=>{document.getElementById(id).onkeydown=ev=>{if(ev.key==="Enter")f()}};
 function register(){
- el(`<div class="card center"><div class="ico">👤</div><h2>خۇش كەلدىڭىز!</h2><p class="mut">ئىسمىڭىزنى يېزىپ كىرىڭ</p><input id="name" class="field" maxlength="30" placeholder="ئىسمىڭىز"><p id="err" class="mut"></p><button id="go">تىزىملىتىپ كىرىش</button><p class="mut small">ئىسمىڭىز پەقەت مۇشۇ تېلېفوندىلا ساقلىنىدۇ.</p></div>`);
- const inp=document.getElementById("name");
- const go=()=>{const v=inp.value.trim();if(!v){document.getElementById("err").textContent="ئالدى بىلەن ئىسىم يېزىڭ";return}
-  user=v;try{localStorage.setItem("muallim_user",v)}catch(e){}portal()};
- on("go",go);inp.onkeydown=ev=>{if(ev.key==="Enter")go()};
+ el(`<div class="card center"><div class="ico">👤</div><h2>تىزىملىتىش</h2><input id="name" class="field" maxlength="30" placeholder="ئىسمىڭىز"><input id="mail" class="field" type="email" dir="ltr" placeholder="name@gmail.com"><input id="pw" class="field" type="password" autocomplete="new-password" placeholder="ئەپ ئۈچۈن يېڭى پارول"><input id="pw2" class="field" type="password" autocomplete="new-password" placeholder="پارولنى قايتا يېزىڭ"><p class="small">⚠️ Gmail نىڭ پارولىنى يازماڭ! ئەپ ئۈچۈن باشقا پارول تاللاڭ.</p><p id="err" class="mut"></p><button id="go">تىزىملىتىش</button><p class="mut small">مەلۇماتىڭىز پەقەت مۇشۇ تېلېفوندىلا ساقلىنىدۇ.</p></div>`);
+ document.getElementById("name").value=user;
+ const go=async()=>{
+  const name=val("name").trim(),mail=val("mail").trim().toLowerCase(),pw=val("pw");
+  if(!name)return fail("ئىسىم يېزىڭ");
+  if(!/^[a-z0-9.+_-]+@gmail\.com$/.test(mail))return fail("Gmail ئادرېسىنى توغرا يېزىڭ");
+  if(pw.length<6)return fail("پارول كەم دېگەندە 6 خانە بولسۇن");
+  if(pw!==val("pw2"))return fail("ئىككى پارول ئوخشاش ئەمەس");
+  try{
+   const salt=String(Date.now())+Math.random();
+   acc={name,mail,salt,hash:await hash(pw,salt)};
+   localStorage.setItem("muallim_acc",JSON.stringify(acc));
+  }catch(e){return fail("ساقلىغىلى بولمىدى، Chrome دا ئېچىڭ")}
+  user=name;portal();
+ };
+ on("go",go);enter("pw2",go);
+}
+function lock(){
+ el(`<div class="card center"><div class="ico">🔒</div><h2>ئەپ قۇلۇپلانغان</h2><p class="mut" id="who" dir="ltr"></p><input id="pw" class="field" type="password" placeholder="ئەپ پارولى"><p id="err" class="mut"></p><button id="go">ئېچىش</button><p><button class="alt" id="forgot">پارولنى ئۇنتۇپ قالدىم</button></p></div>`);
+ document.getElementById("who").textContent=acc.mail;
+ const go=async()=>{
+  if(await hash(val("pw"),acc.salt)!==acc.hash)return fail("پارول خاتا");
+  user=acc.name;portal();
+ };
+ on("go",go);enter("pw",go);
+ on("forgot",()=>{if(!confirm("قايتا تىزىملاتسىڭىز، ئۆگىنىش نەتىجىلىرى ئۆچۈرۈلىدۇ. داۋاملاشتۇرامسىز؟"))return;
+  try{localStorage.removeItem("muallim_acc");localStorage.removeItem("muallim")}catch(e){}
+  acc=null;done={};user="";register()});
 }
 function portal(){
  const count=p=>L.filter((_,i)=>done[p+i]!=null).length,a=count(""),b=count("en");
  el(`<h2 class="center" id="hello"></h2><p class="mut">قايسى تىلنى ئۆگىنىسىز؟</p>
  <button class="course" id="goar"><span>ع</span><b>ئەرەبچە ئۆگىنىش</b><small>${a} / 100 دەرس</small></button>
  <button class="course en" id="goen"><span>A</span><b>ئىنگلىزچە ئۆگىنىش</b><small>${b} / 100 دەرس</small></button>
- <p class="center"><button class="alt" id="out">ئىسىمنى ئالماشتۇرۇش</button></p>`);
+ <p class="center"><button class="alt" id="out">🔒 ئەپنى قۇلۇپلاش</button></p>`);
  document.getElementById("hello").textContent="ئەسسالامۇ ئەلەيكۇم، "+user+"!";
- on("goar",()=>{C="ar";opened={};home()});on("goen",()=>{C="en";opened={};home()});on("out",register);
+ on("goar",()=>{C="ar";opened={};home()});on("goen",()=>{C="en";opened={};home()});on("out",lock);
 }
 function row(i){
  const d=done[key(i)];
@@ -253,7 +285,7 @@ function proverb(){
  document.body.appendChild(d);
  document.getElementById("enter").onclick=()=>d.remove();
 }
-user?portal():register();
+acc?lock():register();
 proverb();
 </script>
 </body>
