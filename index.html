@@ -311,9 +311,9 @@ function profile(){
  el(`<div class="card center"><div class="ico">👤</div><h2 id="pn"></h2><p class="mut" id="pm" dir="ltr"></p></div>
  <div class="card"><p>ئەرەبچە: ${a} / ${L.length}</p><progress value="${a}" max="${L.length}"></progress><p>ئىنگلىزچە: ${b} / ${L.length}</p><progress value="${b}" max="${L.length}"></progress></div>
  <div class="card center"><h3>مېداللىرىم</h3><p class="medals">${["🥇","🥈","🥉"].map(m=>m+" "+Object.values(done).filter(p=>medal(p)===m).length).join("　")}</p><p>⚡ ${xp} نومۇر</p><p>${LV.map(l=>["ar","en"].some(c=>l[2].every(i=>done[(c==="ar"?"":"en")+i]!=null))?"🏆 "+l[1]:"🔒 "+l[1]).join(" · ")}</p></div>
- <div class="row"><button id="pv">📜 ماقال-تەمسىل</button><button id="install" class="alt">📲 تېلېفونغا قاچىلاش</button><button class="alt" id="lk">🔒 قۇلۇپلاش</button></div><p class="mut" id="ih"></p>`);
- document.getElementById("pn").textContent=acc.name;document.getElementById("pm").textContent=acc.mail;
- on("pv",proverb);on("lk",lock);
+ <div class="row"><button id="pv">📜 ماقال-تەمسىل</button><button id="install" class="alt">📲 تېلېفونغا قاچىلاش</button><button class="alt" id="lk">${acc?"🔒 قۇلۇپلاش":"👤 ھېساب ئېچىش"}</button></div><p class="mut" id="ih"></p>`);
+ document.getElementById("pn").textContent=acc?acc.name:"زىيارەتچى";document.getElementById("pm").textContent=acc?acc.mail:"";
+ on("pv",proverb);on("lk",acc?lock:register);
  on("install",async()=>{if(ask){ask.prompt();ask=null}else document.getElementById("ih").textContent="Chrome نىڭ ⋮ تىزىملىكىدىن «باش ئېكرانغا قوشۇش» نى تاللاڭ."});
  nav("me");
 }
@@ -333,9 +333,14 @@ async function hash(pw,salt){
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
 const enter=(id,f)=>{document.getElementById(id).onkeydown=ev=>{if(ev.key==="Enter")f()}};
+function welcome(){
+ el(`<div class="card center"><div class="ico">🌙</div><h2>خۇش كەلدىڭىز</h2><p class="mut">قانداق كىرىشنى تاللاڭ</p><p><button id="new">👤 ھېساب ئېچىش</button></p><p><button class="alt" id="guest">👀 زىيارەت قىلىش</button></p><p class="mut small">زىيارەت قىلسىڭىز ھېساب ۋە پارول لازىم ئەمەس. كېيىن «مەن» بېتىدىن ھېساب ئاچالايسىز.</p></div>`);
+ on("new",register);on("guest",()=>{user="زىيارەتچى";portal()});
+}
 function register(){
- el(`<div class="card center"><div class="ico">👤</div><h2>تىزىملىتىش</h2><input id="name" class="field" maxlength="30" placeholder="ئىسمىڭىز"><input id="mail" class="field" type="email" dir="ltr" placeholder="name@gmail.com"><input id="pw" class="field" type="password" autocomplete="new-password" placeholder="ئەپ ئۈچۈن يېڭى پارول"><input id="pw2" class="field" type="password" autocomplete="new-password" placeholder="پارولنى قايتا يېزىڭ"><p class="small">⚠️ Gmail نىڭ پارولىنى يازماڭ! ئەپ ئۈچۈن باشقا پارول تاللاڭ.</p><p id="err" class="mut"></p><button id="go">تىزىملىتىش</button><p class="mut small">مەلۇماتىڭىز پەقەت مۇشۇ تېلېفوندىلا ساقلىنىدۇ.</p></div>`);
- document.getElementById("name").value=user;
+ el(`<div class="card center"><div class="ico">👤</div><h2>تىزىملىتىش</h2><input id="name" class="field" maxlength="30" placeholder="ئىسمىڭىز"><input id="mail" class="field" type="email" dir="ltr" placeholder="name@gmail.com"><input id="pw" class="field" type="password" autocomplete="new-password" placeholder="ئەپ ئۈچۈن يېڭى پارول"><input id="pw2" class="field" type="password" autocomplete="new-password" placeholder="پارولنى قايتا يېزىڭ"><p class="small">⚠️ Gmail نىڭ پارولىنى يازماڭ! ئەپ ئۈچۈن باشقا پارول تاللاڭ.</p><p id="err" class="mut"></p><button id="go">تىزىملىتىش</button><p class="mut small">مەلۇماتىڭىز پەقەت مۇشۇ تېلېفوندىلا ساقلىنىدۇ.</p><p><button class="alt" id="bk">ئارقىغا</button></p></div>`);
+ document.getElementById("name").value=user==="زىيارەتچى"?"":user;
+ on("bk",welcome);
  const go=async()=>{
   const name=val("name").trim(),mail=val("mail").trim().toLowerCase(),pw=val("pw");
   if(!name)return fail("ئىسىم يېزىڭ");
@@ -547,7 +552,7 @@ function proverb(){
  document.body.appendChild(d);
  document.getElementById("enter").onclick=()=>d.remove();
 }
-acc?lock():register();
+acc?lock():welcome();
 proverb();
 splash();
 </script>
