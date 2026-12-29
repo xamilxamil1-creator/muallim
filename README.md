@@ -279,3 +279,51 @@
   </script>
 </body>
 </html>
+
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- كۆك بايراق تەگلىك -->
+<rect width="512" height="512" rx="80" fill="#0f766e"/>
+
+<!-- ئاي ۋە يۇلتۇز -->
+<g transform="translate(380, 80)">
+<circle cx="0" cy="0" r="40" fill="#ffffff" opacity="0.9"/>
+<circle cx="12" cy="-8" r="32" fill="#0f766e"/>
+<polygon points="0,-52 8,-32 28,-32 12,-18 18,2 0,-10 -18,2 -12,-18 -28,-32 -8,-32" fill="#ffffff" opacity="0.9"/>
+</g>
+
+<!-- مەسچىت -->
+<g transform="translate(256, 200)">
+<!-- مەسچىت گۇمبەزى -->
+<path d="M-60,40 Q-60,-40 0,-70 Q60,-40 60,40 Z" fill="#ffffff" opacity="0.95"/>
+<!-- مىنارە -->
+<rect x="-80" y="-20" width="16" height="60" fill="#ffffff" opacity="0.9"/>
+<rect x="64" y="-20" width="16" height="60" fill="#ffffff" opacity="0.9"/>
+<!-- ئىشىك -->
+<path d="M-15,40 Q-15,10 0,10 Q15,10 15,40 Z" fill="#0f766e"/>
+<!-- ئاي بەلگىسى -->
+<circle cx="0" cy="-75" r="8" fill="#fbbf24"/>
+</g>
+
+<!-- كىتاب -->
+<g transform="translate(160, 340)">
+<path d="M-50,0 Q-50,-20 0,-25 Q50,-20 50,0 L50,30 Q50,10 0,5 Q-50,10 -50,30 Z" fill="#ffffff" opacity="0.95"/>
+<line x1="0" y1="-25" x2="0" y2="5" stroke="#0f766e" stroke-width="3"/>
+</g>
+
+<!-- مىكروفون -->
+<g transform="translate(352, 340)">
+<rect x="-8" y="-30" width="16" height="40" rx="8" fill="#ffffff" opacity="0.95"/>
+<path d="M-20,-10 Q-20,20 0,20 Q20,20 20,-10" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.95"/>
+<line x1="0" y1="20" x2="0" y2="35" stroke="#ffffff" stroke-width="4" opacity="0.95"/>
+<line x1="-12" y1="35" x2="12" y2="35" stroke="#ffffff" stroke-width="4" opacity="0.95"/>
+</g>
+
+<!-- «Muallim» سۆزى -->
+<text x="256" y="430" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle">Muallim</text>
+
+<!-- «Arabic & English Learning for Uyghurs» سۆزى -->
+<text x="256" y="465" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" opacity="0.9">Arabic & English Learning for Uyghurs</text>
+</svg>
+
