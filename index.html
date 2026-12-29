@@ -133,6 +133,25 @@ main{padding-bottom:110px}
 body.inner header{min-height:64px;padding-top:4px;padding-bottom:4px}
 body.inner header h1{font-size:1.3rem}body.inner header p{display:none}
 #out,#menu{display:none}
+.white{color:#fff}
+.levels{display:flex;gap:8px}.levels button{flex:1;background:#ffffff1a;font-size:.9rem}
+.levels button.on{background:linear-gradient(135deg,#f5d98b,#c99a2e);color:#061a3a;font-weight:700}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px 0}
+.step{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x));width:150px;text-align:center;color:#fff}
+.step small{margin-top:8px;line-height:1.5}
+.node{width:78px;height:78px;border-radius:50%;padding:0;font-size:2rem;border:3px solid var(--gold);box-shadow:0 7px 0 #021029}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 #021029}
+.node.won{background:linear-gradient(145deg,#f8e3a0,#c99a2e)}
+.node.now{background:linear-gradient(145deg,#38bdf8,#0369c9);animation:pulse 1.4s infinite}
+.node.locked{background:#3a4a6b;border-color:#5b6b8d;font-size:1.4rem}
+@keyframes pulse{50%{box-shadow:0 7px 0 #021029,0 0 0 12px #38bdf855}}
+.start{background:#fff;color:#0369c9;border-radius:12px;padding:0 12px;margin-bottom:8px;font-weight:700}
+#sheet,#result{position:fixed;left:0;right:0;bottom:0;z-index:8;max-width:520px;margin:auto;background:#fff;color:var(--fg);border-top:4px solid var(--gold);border-radius:24px 24px 0 0;padding:16px 16px 90px;text-align:center;box-shadow:0 -10px 30px #0008;animation:in .25s}
+#result{padding-bottom:20px}#result p{margin:6px;font-size:1.2rem}
+#result.good{background:#e8fbe9;border-color:var(--ok)}#result.bad{background:#fff0f0;border-color:var(--no)}
+.top{display:flex;align-items:center;gap:10px;color:#fff}.top progress{flex:1}
+.big{font-size:4.5rem;line-height:1.3}.round{width:96px;height:96px;border-radius:50%;font-size:2.4rem}
+.medals{font-size:1.5rem}
 </style>
 </head>
 <body>
@@ -196,6 +215,7 @@ function profile(){
  const count=p=>L.filter((_,i)=>done[p+i]!=null).length,a=count(""),b=count("en");
  el(`<div class="card center"><div class="ico">👤</div><h2 id="pn"></h2><p class="mut" id="pm" dir="ltr"></p></div>
  <div class="card"><p>ئەرەبچە: ${a} / 100</p><progress value="${a}" max="100"></progress><p>ئىنگلىزچە: ${b} / 100</p><progress value="${b}" max="100"></progress></div>
+ <div class="card center"><h3>مېداللىرىم</h3><p class="medals">${["🥇","🥈","🥉"].map(m=>m+" "+Object.values(done).filter(p=>medal(p)===m).length).join("　")}</p><p>⚡ ${xp} نومۇر</p><p>${LV.map(l=>["ar","en"].some(c=>l[2].every(i=>done[(c==="ar"?"":"en")+i]!=null))?"🏆 "+l[1]:"🔒 "+l[1]).join(" · ")}</p></div>
  <div class="row"><button id="pv">📜 ماقال-تەمسىل</button><button id="install" class="alt">📲 تېلېفونغا قاچىلاش</button><button class="alt" id="lk">🔒 قۇلۇپلاش</button></div><p class="mut" id="ih"></p>`);
  document.getElementById("pn").textContent=acc.name;document.getElementById("pm").textContent=acc.mail;
  on("pv",proverb);on("lk",lock);
@@ -245,8 +265,8 @@ function lock(){
  };
  on("go",go);enter("pw",go);
  on("forgot",()=>{if(!confirm("قايتا تىزىملاتسىڭىز، ئۆگىنىش نەتىجىلىرى ئۆچۈرۈلىدۇ. داۋاملاشتۇرامسىز؟"))return;
-  try{localStorage.removeItem("muallim_acc");localStorage.removeItem("muallim")}catch(e){}
-  acc=null;done={};user="";register()});
+  try{localStorage.removeItem("muallim_acc");localStorage.removeItem("muallim");localStorage.removeItem("muallim_xp")}catch(e){}
+  acc=null;done={};xp=0;user="";register()});
 }
 function portal(){
  const count=p=>L.filter((_,i)=>done[p+i]!=null).length,a=count(""),b=count("en");
@@ -257,23 +277,29 @@ function portal(){
  document.getElementById("hello").textContent="ئەسسالامۇ ئەلەيكۇم، "+user+"!";
  on("goar",()=>{C="ar";opened={};home()});on("goen",()=>{C="en";opened={};home()});on("out",lock);nav("home");
 }
-function row(i){
- const d=done[key(i)];
- return `<div class="item ${d!=null?"done":""}"><span class="em">${L[i][2]}</span><b>${L[i][0]}</b><small>${d!=null?"✔️ "+d+"%":""}</small><button id="s${i}">ئۆگىنىش</button><button class="alt" id="q${i}">سىناق</button></div>`;
-}
+const LV=[["🌱", "باشلانغۇچ", [0, 38, 31, 1, 2, 3, 6, 26, 25, 12, 13, 14, 10, 11, 9, 15, 7, 8, 20, 41, 42, 46, 65, 21, 40, 59, 27, 5, 4, 16, 17, 28, 44, 99]], ["🌟", "ئوتتۇرا", [18, 19, 22, 23, 24, 29, 30, 32, 33, 34, 35, 36, 37, 45, 47, 50, 51, 52, 53, 55, 64, 66, 67, 68, 69, 70, 77, 78, 79, 81, 90, 91, 94]], ["👑", "ئالىي", [43, 58, 60, 61, 49, 39, 48, 54, 56, 57, 62, 63, 71, 72, 73, 74, 75, 76, 80, 82, 83, 84, 85, 86, 87, 88, 89, 92, 93, 95, 96, 97, 98]]];
+let level=0,xp=0;
+try{xp=+localStorage.getItem("muallim_xp")||0}catch(e){}
+const medal=p=>p==null?"":p>=100?"🥇":p>=85?"🥈":"🥉";
 function home(){
- const n=L.filter((_,i)=>done[key(i)]!=null).length;
- el(`<div class="bar"><button class="alt" id="menu">‹ باش بەت</button><h2>${C==="ar"?"ئەرەبچە":"ئىنگلىزچە"}</h2></div>
- <div class="card"><p class="mut">تاماملانغان: ${n} / ${L.length}</p><progress value="${n}" max="${L.length}"></progress></div>
- <input id="search" class="field" type="search" placeholder="🔍 دەرس ئىزدەش...">`+
- G.map((g,j)=>`<details class="group" id="g${j}" ${opened[j]?"open":""}><summary><span class="em">${g[0]}</span><b>${g[1]}</b><small>${g[2].filter(i=>done[key(i)]!=null).length} / ${g[2].length}</small></summary>${g[2].map(row).join("")}</details>`).join(""));
- on("menu",portal);nav(C);
- const groups=[...document.querySelectorAll(".group")];
- groups.forEach((d,j)=>d.ontoggle=()=>{if(!document.getElementById("search").value)opened[j]=d.open});
- document.getElementById("search").oninput=ev=>{const v=ev.target.value.trim();
-  groups.forEach((d,j)=>{let hit=0;d.querySelectorAll(".item").forEach(t=>{t.hidden=!t.querySelector("b").textContent.includes(v);if(!t.hidden)hit++});
-   d.hidden=!hit;d.open=v?true:!!opened[j]})};
- L.forEach((_,i)=>{on("s"+i,()=>study(i,0));on("q"+i,()=>quiz(i))});
+ const ids=LV[level][2],passed=ids.filter(i=>done[key(i)]!=null).length;
+ const next=ids.findIndex(i=>done[key(i)]==null);
+ el(`<h2 class="center white">${C==="ar"?"ئەرەبچە":"ئىنگلىزچە"}</h2>
+ <div class="levels">${LV.map((l,j)=>`<button id="lv${j}" class="${j===level?"on":""}">${l[0]}<br>${l[1]}</button>`).join("")}</div>
+ <div class="card center"><b>⚡ ${xp} نومۇر</b> · ${passed} / ${ids.length} دەرس<progress value="${passed}" max="${ids.length}"></progress></div>
+ <div class="path">${ids.map((i,k)=>{const d=done[key(i)],open=d!=null||k===next;
+  return `<div class="step" style="--x:${[0,60,85,60,0,-60,-85,-60][k%8]}px">${k===next?'<span class="start">باشلاڭ!</span>':""}<button id="n${i}" class="node ${d!=null?"won":open?"now":"locked"}">${open?L[i][2]:"🔒"}</button><small>${L[i][0]} ${medal(d)}</small></div>`}).join("")}</div>
+ <div id="sheet" hidden></div>`);
+ nav(C);
+ LV.forEach((_,j)=>on("lv"+j,()=>{level=j;home()}));
+ ids.forEach((i,k)=>on("n"+i,()=>{
+  const sh=document.getElementById("sheet");sh.hidden=false;
+  if(done[key(i)]==null&&k!==next){sh.innerHTML=`<p>🔒 ئاۋۋال ئالدىنقى دەرسنى تاماملاڭ.</p><button class="alt" id="x">بولىدۇ</button>`}
+  else{sh.innerHTML=`<h3>${L[i][2]} ${L[i][0]}</h3><div class="row"><button id="go">▶ مەشىقنى باشلاش</button><button class="alt" id="learn">📖 سۆزلەر</button><button class="alt" id="x">ياپ</button></div>`;
+   on("go",()=>quiz(i));on("learn",()=>study(i,0))}
+  on("x",()=>{sh.hidden=true});
+ }));
+ document.querySelector(".now")?.scrollIntoView({block:"center"});
 }
 function study(i,k){
  const w=L[i][1];
@@ -284,27 +310,50 @@ function study(i,k){
  on("next",()=>k<w.length-1?study(i,k+1):quiz(i));
 }
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PRAISE=["ئاپىرىن!","بەللى!","ناھايىتى ياخشى!","بارىكاللاھ!","توغرا، داۋاملاشتۇرۇڭ!","ئەقلىڭىزگە بارىكاللاھ!","قالتىس!"];
+const CHEER=["سىز ھەقىقىي تىرىشچان ئوقۇغۇچى!","بۇنداق داۋاملاشتۇرسىڭىز، چوقۇم ئۇتۇق قازىنىسىز!","ئەجرىڭىز مېۋە بېرىۋاتىدۇ!","سىزدىن پەخىرلىنىمىز!"];
+const any=a=>a[Math.floor(Math.random()*a.length)];
 function quiz(i){
- const all=L[i][1],qs=mix(all);let k=0,score=0;
+ const all=L[i][1];let k=0,right=0,hearts=3;
+ const qs=mix(all).map((w,n)=>({w,type:["read","reverse","listen"][n%3]}));
  (function ask(){
-  if(k===qs.length){
-   const p=Math.round(score/qs.length*100);
-   if(p>=70){done[key(i)]=Math.max(done[key(i)]||0,p);save()}
-   el(`<div class="card center"><h2>${p}%</h2><p>${score} / ${qs.length} توغرا</p><p>${p>=70?"ئاپىرىن! 🎉":"70% كە يەتكۈچە قايتا سىناڭ"}</p><div class="row"><button id="again">قايتا سىناش</button><button class="alt" id="back">باش بەت</button></div></div>`);
-   on("again",()=>quiz(i));on("back",home);return;
+  if(!hearts){
+   el(`<div class="card center"><div class="big">💪</div><h2>بوشاشماڭ!</h2><p>خاتالىق — ئۆگىنىشنىڭ بىر قىسمى. قايتا سىناپ بېقىڭ.</p><div class="row"><button id="again">قايتا باشلاش</button><button class="alt" id="learn">📖 سۆزلەر</button></div></div>`);
+   on("again",()=>quiz(i));on("learn",()=>study(i,0));return;
   }
-  const q=qs[k],opts=mix([q,...mix(all.filter(x=>x!==q)).slice(0,3)]);
-  el(`<div class="card"><p class="mut">${k+1}/${qs.length}</p>${wordHtml(q)}<div class="row"><button id="say">🔊 ئاڭلاش</button></div>${opts.map((o,n)=>`<button class="alt opt" id="o${n}">${o[1]}</button>`).join("")}</div><div class="row"><button class="alt" id="back">باش بەت</button></div>`);
-  let answered=false,timer;
-  on("say",()=>play(C+i+"_"+all.indexOf(q)));
-  on("back",()=>{clearTimeout(timer);home()});
+  if(k===qs.length)return finish();
+  const {w,type}=qs[k],idx=all.indexOf(w),sound=()=>play(C+i+"_"+idx);
+  const opts=mix([w,...mix(all.filter(x=>x!==w)).slice(0,3)]);
+  const head={read:"مەنىسىنى تاللاڭ",reverse:C==="ar"?"ئەرەبچىسىنى تاللاڭ":"ئىنگلىزچىسىنى تاللاڭ",listen:"ئاڭلاپ، مەنىسىنى تاللاڭ"}[type];
+  const q=type==="read"?wordHtml(w)+'<button id="say" class="alt">🔊</button>':type==="reverse"?`<h2>${w[1]}</h2>`:'<button id="say" class="round">🔊</button>';
+  el(`<div class="top"><button class="alt" id="back">✕</button><progress value="${k}" max="${qs.length}"></progress><b>❤️ ${hearts}</b></div>
+  <div class="card center"><h3>${head}</h3>${q}</div>
+  ${opts.map((o,n)=>`<button class="alt opt" id="o${n}" dir="auto">${type==="reverse"?(C==="ar"?vowel(o[0]):o[2]):o[1]}</button>`).join("")}<div id="result" hidden></div>`);
+  if(type!=="reverse")on("say",sound);
+  if(type==="listen")sound();
+  on("back",home);
+  let answered=false;
   opts.forEach((o,n)=>on("o"+n,()=>{
    if(answered)return;answered=true;
-   if(o===q)score++;else document.getElementById("o"+n).classList.add("no");
-   document.getElementById("o"+opts.indexOf(q)).classList.add("ok");
-   timer=setTimeout(()=>{k++;ask()},1100);
+   const ok=o===w,r=document.getElementById("result");
+   if(ok)right++;else{hearts--;document.getElementById("o"+n).classList.add("no")}
+   document.getElementById("o"+opts.indexOf(w)).classList.add("ok");
+   r.hidden=false;r.className=ok?"good":"bad";
+   r.innerHTML=`<b>${ok?"✅ "+any(PRAISE):"❌ توغرا جاۋاب:"}</b><p dir="auto">${ok?"":(C==="ar"?vowel(w[0]):w[2])+" — "+w[1]}</p><button id="cont">داۋاملاشتۇرۇش</button>`;
+   on("cont",()=>{k++;ask()});
   }));
  })();
+ function finish(){
+  const p=Math.round(right/qs.length*100),gain=right*10+hearts*5;
+  const first=done[key(i)]==null;
+  if(p>=70){done[key(i)]=Math.max(done[key(i)]||0,p);save();xp+=gain;try{localStorage.setItem("muallim_xp",xp)}catch(e){}}
+  const ids=LV[level][2],all_=first&&p>=70&&ids.every(j=>done[key(j)]!=null);
+  el(`<div class="card center"><div class="big">${p>=70?medal(p):"📘"}</div><h2>${p>=100?"مۇكەممەل! ئالتۇن مېدال!":p>=85?"ئېسىل! كۈمۈش مېدال!":p>=70?"ياخشى! مىس مېدال!":"يەنە ئازراق تىرىشىڭ"}</h2>
+  <p>${p>=70?any(CHEER):"سۆزلەرنى تەكرارلاپ، قايتا سىناڭ."}</p><p>${right} / ${qs.length} توغرا${p>=70?` · ⚡ +${gain}`:""}</p>
+  ${all_?`<div class="big">🏆</div><h2>${LV[level][1]} سەۋىيەنى تاماملىدىڭىز! مۇبارەك بولسۇن!</h2>`:""}
+  <div class="row"><button id="cont">داۋاملاشتۇرۇش</button><button class="alt" id="again">قايتا سىناش</button></div></div>`);
+  on("cont",home);on("again",()=>quiz(i));
+ }
 }
 const P=["بىلىمسىز بىر ياشار، بىلىملىك مىڭ ياشار.", "تاما-تاما كۆل بولۇر.", "دوست كۈلپەتتە سىنىلۇر.", "يەتتە ئۆلچەپ، بىر كەس.", "سەۋرنىڭ تېگى سېرىق ئالتۇن.", "ئەقىل ياشتا ئەمەس، باشتا.", "يىگىتكە يەتمىش ھۈنەر ئاز.", "بۆلۈنگەننى بۆرە يەر.", "ئەمگەك قىلساڭ، ئېشىڭ تاتلىق.", "بۈگۈنكى ئىشنى ئەتىگە قويما.", "ھەرىكەتتە بەرىكەت.", "تەن ساقلىق — زور بايلىق.", "ياخشى سۆز — جان ئوزۇقى.", "ئاز سۆزلە، كۆپ ئاڭلا.", "ئىلگىرى ئويلا، ئاندىن سۆزلە.", "بىلەكلىك بىرنى يېڭەر، بىلىملىك مىڭنى.", "ئۆگىنىشنىڭ ئەرتە-كېچى يوق.", "كىتاب — بىلىم بۇلىقى.", "بىرلىك بار يەردە تىرىكلىك بار.", "قوشناڭ تىنچ — سەن تىنچ.", "دوست ئاچچىق سۆزلەر، دۈشمەن كۈلدۈرۈپ.", "ۋەتەنسىز ئادەم — ناۋاسىز بۇلبۇل.", "ئالتۇن ئالما، دۇئا ئال.", "تىل — دىل ئاچقۇچى."];
 function proverb(){
