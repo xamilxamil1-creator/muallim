@@ -106,7 +106,7 @@
         <h2 id="c2-title">دەرسلەر ۋە مەشىقلەر</h2>
         <div style="margin-top: 12px;">
           <!-- يېڭىلانغان دەرس كارتىسى (نەتىجە ھالىتى بىلەن) -->
-          <div id="lesson1-card" class="lesson-card">
+          <div id="greetings-card" class="lesson-card">
             <div class="status-icon">1</div>
             <div>
               <div style="font-weight: 600; color: var(--text);" id="lesson1-title">باشلانغۇچ سالاملىشىش</div>
@@ -189,7 +189,7 @@
           <div class="phrase-item">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 1.1rem; font-weight: 600; color: var(--text);">${mainText}</span>
-              <button class="speak-btn" onclick="playText('${p.ar}')" aria-label="تەلەپپۇزنى ئاڭلاش">🔊</button>
+              <button class="speak-btn" onclick="playText('${mainText.replace(/'/g, "\\'")}')" aria-label="تەلەپپۇزنى ئاڭلاش">🔊</button>
             </div>
             <p style="font-size: 0.95rem; color: var(--muted); margin-top: 4px;">${foreignText}</p>
           </div>
@@ -274,6 +274,7 @@
     // بەت قاچىلىنىپ بولغاندا دەرس ھالەتلىرىنى قوزغىتىش
     window.onload = function() {
         initializeLessonStates();
+        setLang('ug'); // باشتا ئۇيغۇرچە تىلنى قوزغىتىش
     };
   </script>
 </body>
