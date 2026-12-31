@@ -315,6 +315,15 @@ nav button.on span{background:var(--g);color:#1a1405}
 .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.doll,.doll .blink{animation:none}.confetti{display:none}}
+/* avatars */
+.myface{width:130px;height:130px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:4px solid #f4c542;box-shadow:0 0 24px #f4c54277}
+.myface svg,.myface img,.face svg,.face img{width:100%;height:100%;object-fit:cover;display:block}
+#app .circ.face{padding:0;overflow:hidden}
+.avs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
+#app button.av{padding:6px;background:#ffffff14;color:#fff;border:2px solid #ffffff33;border-radius:18px}
+#app button.av.on{border-color:#f4c542;box-shadow:0 0 16px #f4c542aa}
+.av svg{width:100%;aspect-ratio:1;border-radius:50%;display:block}.av small{display:block;margin-top:4px}
+.pick{display:block;padding:14px;border-radius:16px;border:2px dashed #f4c542;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -836,8 +845,59 @@ function mascot(mood="hi"){
  <circle cx="52" cy="116" r="4" fill="#f4c542"/><circle cx="148" cy="116" r="4" fill="#f4c542"/></svg>`;
 }
 const say=(mood,text)=>`<div class="host">${mascot(mood)}<p class="talk">${text}</p></div>`;
+const AV={man:"ئەر",youth:"يىگىت",boy:"ئوغۇل بالا",woman:"ئايال",lady:"قىز",girl:"قىز بالا"};
+function avatar(t){
+ const child=t==="boy"||t==="girl",male=t==="man"||t==="youth"||t==="boy",skin="#ffd9b8",hair="#2b1810";
+ const bg={man:"#14532d",youth:"#1e3a8a",boy:"#0e7490",woman:"#6b21a8",lady:"#9d174d",girl:"#b45309"}[t];
+ const coat={man:"#1f2937",youth:"#14532d",boy:"#dc2626",woman:"#7e22ce",lady:"#e11d48",girl:"#f59e0b"}[t];
+ const r=child?44:40,cy=child?100:94;
+ const atlas=male?'<path d="M84 150l16 34 16-34z" fill="#fff"/><path d="M84 150l10 40M116 150l-10 40" stroke="#f4c542" stroke-width="4" fill="none"/>':
+  ["#fde047","#22c55e","#38bdf8","#fff","#f472b6"].map((c,n)=>`<path d="M${62+n*19} 150l8 14-8 14 8 14-8 14" fill="none" stroke="${c}" stroke-width="6"/>`).join("");
+ const back=t==="woman"?`<path d="M100 36q-66 2-62 80q2 36-12 56h148q-14-20-12-56q4-78-62-80z" fill="#0f766e" stroke="#f4c542" stroke-width="3"/>`:
+  t==="lady"?`<path d="M58 80q-22 50-4 100h92q18-50-4-100z" fill="${hair}"/>`:
+  t==="girl"?[-1,1].map(d=>{const x=100+d*44;return [0,1,2,3,4].map(n=>`<ellipse cx="${x+d*n*3}" cy="${112+n*12}" rx="${9-n}" ry="9" fill="${hair}"/>`).join("")+`<circle cx="${x+d*14}" cy="170" r="6" fill="#ef4444"/>`}).join(""):"";
+ const top=cy-r;
+ const hat=t==="woman"?`<path d="M${100-r} ${cy-6}q4-${r} ${r}-${r}t${r} ${r}q-${r} -26 -${r*2} 0z" fill="#0f766e"/>`:
+  `<path d="M${100-r} ${cy-8}q-2-${r} ${r}-${r+2}t${r} ${r+2}q-12-4-20-22q-22 22-60 22z" fill="${hair}"/>
+   <path d="M${100-r+8} ${top+10}q4-28 ${r-8}-30q${r-12} 2 ${r-8} 30q-${r-8}-12-${r*2-16} 0z" fill="${male?"#111827":"#0f5132"}" stroke="#f4c542" stroke-width="2.5"/>
+   <g fill="#fff"><path d="M100 ${top-16}q8 10 1 19q-9-8-1-19z"/><path d="M80 ${top-9}q10 5 8 15q-11-3-8-15z"/><path d="M120 ${top-9}q-10 5-8 15q11-3 8-15z"/></g>`;
+ const beard=t==="man"?`<path d="M62 100q0 52 38 52t38-52q-8 20-18 22q-20-10-40 0q-10-2-18-22z" fill="#3b2418"/>`:"";
+ return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${AV[t]}">
+ <rect width="200" height="200" fill="${bg}"/><circle cx="100" cy="92" r="80" fill="#fff" opacity=".12"/>
+ ${back}<path d="M40 200q4-52 60-58q56 6 60 58z" fill="${coat}"/>${atlas}
+ <rect x="89" y="${cy+r-10}" width="22" height="22" fill="${skin}"/><circle cx="100" cy="${cy}" r="${r}" fill="${skin}"/>${beard}${hat}
+ <circle cx="84" cy="${cy+2}" r="${child?7:5.5}" fill="${hair}"/><circle cx="116" cy="${cy+2}" r="${child?7:5.5}" fill="${hair}"/><circle cx="86" cy="${cy}" r="2" fill="#fff"/><circle cx="118" cy="${cy}" r="2" fill="#fff"/>
+ <path d="M75 ${cy-11}q9-5 18 0M107 ${cy-11}q9-5 18 0" stroke="${hair}" stroke-width="${male?4:2.5}" fill="none" stroke-linecap="round"/>
+ ${male?"":`<circle cx="73" cy="${cy+18}" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="127" cy="${cy+18}" r="7" fill="#ff8fa3" opacity=".6"/>`}
+ ${t==="man"?`<path d="M82 ${cy+22}q18-12 36 0q-18 3-36 0z" fill="#3b2418"/>`:""}
+ <path d="M90 ${cy+25}q10 9 20 0" fill="none" stroke="${t==="man"?"#fff":"#b4233a"}" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+}
+const getAv=()=>{try{return localStorage.getItem("muallim_av")||""}catch(e){return ""}};
+const avHtml=v=>v.startsWith("data:image/")?`<img src="${v}" alt="">`:AV[v]?avatar(v):"";
+function setAv(v){
+ try{localStorage.setItem("muallim_av",v)}catch(e){alert("رەسىمنى ساقلىغىلى بولمىدى");return}
+ profile();
+}
+function photo(file){
+ if(!file)return;const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(img.width,img.height);c.width=c.height=256;
+  c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(url);setAv(c.toDataURL("image/jpeg",.85))};
+ img.onerror=()=>alert("بۇ رەسىمنى ئاچقىلى بولمىدى");
+ img.src=url;
+}
+function faces(app){
+ const v=getAv(),me=app.querySelector("#me");
+ if(v&&me&&!me.dataset.av){me.dataset.av=1;me.innerHTML=avHtml(v);me.classList.add("face")}
+ const pn=app.querySelector("#pn"),card=pn?.closest(".card");
+ if(!card||card.dataset.av)return;card.dataset.av=1;
+ if(v)card.querySelector(".ico").outerHTML=`<div class="myface">${avHtml(v)}</div>`;
+ card.insertAdjacentHTML("afterend",`<div class="card center"><h3>رەسىمىڭىزنى تاللاڭ</h3><div class="avs">${Object.keys(AV).map(k=>`<button class="av${v===k?" on":""}" data-av="${k}">${avatar(k)}<small>${AV[k]}</small></button>`).join("")}</div><label class="pick">📷 ئۆز رەسىمىمنى قويىمەن<input type="file" accept="image/*" id="ph" hidden></label></div>`);
+ app.querySelectorAll(".av").forEach(b=>b.onclick=()=>setAv(b.dataset.av));
+ app.querySelector("#ph").onchange=e=>photo(e.target.files[0]);
+}
 function decorate(){
  const app=document.getElementById("app");if(!app)return;
+ faces(app);
  const q=s=>app.querySelector(s),once=(el,key)=>el&&!el.dataset[key]&&(el.dataset[key]=1);
  const hello=q("#hello");
  if(once(hello,"d")){const t=hello.textContent;hello.insertAdjacentHTML("afterend",say("hi",`<b>${t}</b><br>مەن گۈلنۇر. بۈگۈنمۇ بىللە ئۆگىنەيلى!`));hello.hidden=true}
