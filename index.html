@@ -289,6 +289,32 @@ nav button.on span{background:var(--g);color:#1a1405}
 .path .node.now{animation:hop 1.6s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.path .node.now{animation:none}}
+/* host doll and game style */
+.doll{width:110px;height:132px;flex:none;animation:bob 3s ease-in-out infinite}
+.doll .blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.host{display:flex;align-items:center;gap:10px;margin:6px 0 12px;text-align:start}
+.talk{position:relative;flex:1;margin:0;padding:12px 16px;border-radius:20px;background:#fff;color:#0b1f57;font-weight:700;line-height:1.7;box-shadow:0 6px 0 #0004}
+.talk::before{content:"";position:absolute;inset-inline-start:-9px;top:50%;margin-top:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg)}
+#app button:not(.chip):not(.node){border-bottom-width:5px;border-bottom-style:solid;border-bottom-color:#7a4b0c}
+#app button.alt:not(.chip),#app button.opt,#app button.lang{border-bottom-color:#b98b1f}
+#app button:not(.node):active{transform:translateY(4px);border-bottom-width:1px}
+#app button.opt{font-size:1.25rem;padding:16px;border-radius:20px}
+#app .top progress{height:18px;border-radius:12px;overflow:hidden;appearance:none;border:0;background:#ffffff26}
+#app .top progress::-webkit-progress-bar{background:#ffffff26}
+#app .top progress::-webkit-progress-value{background:linear-gradient(#86efac,#16a34a);border-radius:12px;transition:width .4s}
+#app #result.good,#app #result.bad{animation:up .25s ease-out;border-radius:24px;padding:14px;border-width:2px;border-style:solid}
+#app #result.good{border-color:#4ade80}#app #result.bad{border-color:#fb7185}
+#result .doll{width:84px;height:100px;display:block;margin:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.card>.doll{display:block;margin:0 auto;width:140px;height:168px}
+.buddy{align-self:stretch;height:0;position:relative;pointer-events:none}
+.buddy .doll{position:absolute;top:20px;width:88px;height:106px}.buddy.l .doll{left:4px}.buddy.r .doll{right:4px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.doll,.doll .blink{animation:none}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -778,6 +804,57 @@ function proverb(){
  document.body.appendChild(d);
  document.getElementById("enter").onclick=()=>d.remove();
 }
+// Gülnur: the app's own doll mascot
+function mascot(mood="hi"){
+ const braid=(x,dx)=>{let s="";for(let n=0;n<6;n++)s+=`<ellipse cx="${x+dx*n*1.6}" cy="${112+n*13}" rx="${8-n*.6}" ry="9" fill="#2b1810" transform="rotate(${dx*(n%2?14:-14)} ${x+dx*n*1.6} ${112+n*13})"/>`;return s+`<circle cx="${x+dx*9.6}" cy="190" r="5" fill="#f4c542"/>`};
+ const eye=x=>mood==="yay"?`<path d="M${x-9} 101q9-11 18 0" fill="none" stroke="#2b1810" stroke-width="4" stroke-linecap="round"/>`:
+  `<g class="blink"><ellipse cx="${x}" cy="99" rx="8" ry="${mood==="sad"?8:10}" fill="#2b1810"/><circle cx="${x+3}" cy="95" r="3" fill="#fff"/><circle cx="${x-3}" cy="103" r="1.5" fill="#fff"/></g>`;
+ const mouth={hi:'<path d="M88 122q12 13 24 0" fill="#fff" stroke="#b4233a" stroke-width="3.5" stroke-linejoin="round"/>',
+  yay:'<path d="M85 119q15 27 30 0z" fill="#8f1830"/><path d="M92 131q8-7 16 0q-8 8-16 0z" fill="#ff7b8a"/>',
+  sad:'<path d="M90 128q10-8 20 0" fill="none" stroke="#b4233a" stroke-width="3.5" stroke-linecap="round"/>'}[mood];
+ const arms=mood==="yay"?'<path d="M66 166Q34 148 30 116M134 166q32-18 36-50"/>':mood==="sad"?'<path d="M66 166q-16 20-8 40M134 166q16 20 8 40"/>':'<path d="M66 166q-20 14-22 40M134 166q30-8 34-44"/>';
+ const hands=mood==="yay"?[[30,113],[170,113]]:mood==="sad"?[[59,209],[141,209]]:[[44,208],[169,118]];
+ const stripes=["#e11d48","#f59e0b","#16a34a","#7c3aed","#0ea5e9","#e11d48","#f59e0b"].map((c,n)=>`<path d="M${58+n*14} 150l7 12-7 12 7 12-7 12 7 12-7 12" fill="none" stroke="${c}" stroke-width="7"/>`).join("");
+ return `<svg class="doll ${mood}" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="گۈلنۇر">
+ <ellipse cx="100" cy="233" rx="52" ry="6" fill="#0006"/>
+ <path d="M62 78q-20 40-6 92l88 0q14-52-6-92z" fill="#2b1810"/>${braid(54,-1)}${braid(146,1)}
+ <rect x="80" y="212" width="14" height="18" rx="6" fill="#7c2d12"/><rect x="106" y="212" width="14" height="18" rx="6" fill="#7c2d12"/>
+ <clipPath id="dr"><path d="M72 148q28-10 56 0l24 72q-52 14-104 0z"/></clipPath>
+ <path d="M72 148q28-10 56 0l24 72q-52 14-104 0z" fill="#fff7e6"/><g clip-path="url(#dr)">${stripes}</g>
+ <g fill="none" stroke="#14532d" stroke-width="13" stroke-linecap="round">${arms}</g>
+ ${hands.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd9b8"/>`).join("")}
+ <path d="M82 148l18 30 18-30q-18 8-36 0z" fill="#14532d" stroke="#f4c542" stroke-width="2"/>
+ <circle cx="100" cy="98" r="50" fill="#ffd9b8"/>
+ <path d="M50 98q-2-52 50-52t50 52q-14-4-24-30q-22 26-76 30z" fill="#2b1810"/>
+ <path d="M60 50q4-32 40-36q36 4 40 36q-40-14-80 0z" fill="#0f5132" stroke="#f4c542" stroke-width="3"/>
+ <g fill="#fff"><path d="M100 22q9 12 1 22q-10-9-1-22z"/><path d="M76 29q11 7 9 18q-12-4-9-18z"/><path d="M124 29q-11 7-9 18q12-4 9-18z"/></g>
+ <circle cx="100" cy="14" r="4" fill="#f4c542"/>
+ <path d="M72 ${mood==="sad"?86:84}q9-6 18 ${mood==="sad"?-4:0}M110 ${mood==="sad"?82:84}q9-6 18 ${mood==="sad"?4:0}" fill="none" stroke="#2b1810" stroke-width="3" stroke-linecap="round"/>
+ ${eye(80)}${eye(120)}
+ <ellipse cx="66" cy="116" rx="9" ry="6" fill="#ff8fa3" opacity=".6"/><ellipse cx="134" cy="116" rx="9" ry="6" fill="#ff8fa3" opacity=".6"/>
+ <path d="M97 108q3 5 7 0" fill="none" stroke="#d99a75" stroke-width="2.5" stroke-linecap="round"/>${mouth}
+ <circle cx="52" cy="116" r="4" fill="#f4c542"/><circle cx="148" cy="116" r="4" fill="#f4c542"/></svg>`;
+}
+const say=(mood,text)=>`<div class="host">${mascot(mood)}<p class="talk">${text}</p></div>`;
+function decorate(){
+ const app=document.getElementById("app");if(!app)return;
+ const q=s=>app.querySelector(s),once=(el,key)=>el&&!el.dataset[key]&&(el.dataset[key]=1);
+ const hello=q("#hello");
+ if(once(hello,"d")){const t=hello.textContent;hello.insertAdjacentHTML("afterend",say("hi",`<b>${t}</b><br>مەن گۈلنۇر. بۈگۈنمۇ بىللە ئۆگىنەيلى!`));hello.hidden=true}
+ for(const [sel,mood,text] of [["#guest","hi","ئەسسالامۇ ئەلەيكۇم! مەن گۈلنۇر."],["#forgot","hi","پارولىڭىزنى كىرگۈزۈڭ، سىزنى ساقلاۋاتىمەن."],["#back + .x","hi",""]]){
+  const e=q(sel);if(!e)continue;const ico=e.closest(".card")?.querySelector(".ico");
+  if(ico)ico.outerHTML=say(mood,text);
+ }
+ const again=q("#again"),big=q(".card .big");
+ if(again&&once(big,"d")){const win=!!q("#cont");big.insertAdjacentHTML("beforebegin",mascot(win?"yay":"sad"));if(win)app.insertAdjacentHTML("beforeend",`<div class="confetti">${Array.from({length:36},(_,n)=>`<i style="left:${(n*37)%100}%;background:${["#f4c542","#22c55e","#38bdf8","#f472b6","#fff"][n%5]};animation-delay:${(n%9)*.12}s"></i>`).join("")}</div>`)}
+ const bye=q("#back")&&app.textContent.includes("خەير خوش!")&&q(".card .ico");
+ if(bye)bye.outerHTML=mascot("hi");
+ const r=q("#result.good, #result.bad");
+ if(r&&!r.hidden&&!r.querySelector(".doll"))r.insertAdjacentHTML("afterbegin",mascot(r.className==="good"?"yay":"sad"));
+ app.querySelectorAll(".path .unit").forEach((u,n)=>{if(once(u,"d"))u.insertAdjacentHTML("afterend",`<div class="buddy ${n%2?"l":"r"}">${mascot(n%3===2?"yay":"hi")}</div>`)});
+}
+new MutationObserver(decorate).observe(document.getElementById("app"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]});
+decorate();
 acc?lock():welcome();
 const depth=()=>{
  if(document.querySelector("#app .bubble, #app .study, #app .top, #app #again, #app .match"))return 2;
