@@ -431,7 +431,7 @@ function welcome(){
 function bye(){
  el(`<div class="card center"><div class="ico">👋</div><h2>خەير خوش!</h2><p class="mut" id="byemsg">ئەتە يەنە كۆرۈشەيلى</p><p><button id="back">قايتا كىرىش</button></p></div>`);
  nav();embedded("v_bye");player.onended=()=>{player.onended=null;window.close();
-    setTimeout(()=>{const m=document.getElementById("byemsg");if(m)m.textContent="ئەپتىن چىقىش ئۈچۈن «قايتىش» كۇنۇپكىسىنى بىر قېتىم بېسىڭ"},500)};
+    setTimeout(()=>{const m=document.getElementById("byemsg");if(m)m.textContent="ئەپتىن چىقىش ئۈچۈن ئېكراننىڭ ئەڭ ئاستىدىن يۇقىرىغا سىيرىڭ ⬆️"},500)};
   sync();
  on("back",()=>{player.onended=null;player.pause();acc?lock():welcome()});
 }
