@@ -402,9 +402,9 @@ function profile(){
  el(`<div class="card center"><div class="ico">👤</div><h2 id="pn"></h2><p class="mut" id="pm" dir="ltr"></p></div>
  <div class="card"><p>ئەرەبچە: ${a} / ${L.length}</p><progress value="${a}" max="${L.length}"></progress><p>ئىنگلىزچە: ${b} / ${L.length}</p><progress value="${b}" max="${L.length}"></progress></div>
  <div class="card center"><h3>مېداللىرىم</h3><p class="medals">${["🥇","🥈","🥉"].map(m=>m+" "+Object.values(done).filter(p=>medal(p)===m).length).join("　")}</p><p>⚡ ${xp} نومۇر</p><p>${LV.map(l=>["ar","en"].some(c=>l[2].every(i=>done[(c==="ar"?"":"en")+i]!=null))?"🏆 "+l[1]:"🔒 "+l[1]).join(" · ")}</p></div>
- <div class="row"><button id="pv">📜 ماقال-تەمسىل</button><button id="install" class="alt">📲 تېلېفونغا قاچىلاش</button><button class="alt" id="lk">${acc?"🔒 قۇلۇپلاش":"👤 ھېساب ئېچىش"}</button><button class="alt" id="exit">👋 چىقىش</button></div><p class="mut" id="ih"></p>`);
+ <div class="row"><button id="bkp">💾 نەتىجىنى ساقلاش</button><button id="pv">📜 ماقال-تەمسىل</button><button id="install" class="alt">📲 تېلېفونغا قاچىلاش</button><button class="alt" id="lk">${acc?"🔒 قۇلۇپلاش":"👤 ھېساب ئېچىش"}</button><button class="alt" id="exit">👋 چىقىش</button></div><p class="mut" id="ih"></p>`);
  document.getElementById("pn").textContent=acc?acc.name:"زىيارەتچى";document.getElementById("pm").textContent=acc?acc.mail:"";
- on("pv",proverb);on("lk",acc?()=>{lock();embedded("v_bye")}:register);on("exit",bye);
+ on("pv",proverb);on("bkp",backup);on("lk",acc?()=>{lock();embedded("v_bye")}:register);on("exit",bye);
  on("install",async()=>{if(ask){ask.prompt();ask=null}else document.getElementById("ih").textContent="Chrome نىڭ ⋮ تىزىملىكىدىن «باش ئېكرانغا قوشۇش» نى تاللاڭ."});
  nav("me");
 }
@@ -475,6 +475,154 @@ function talk(n,k,good){
  });
  nav();
 }
+const GR={ar:[
+["ئېنىقلىق ئارتىكلى «ال»","ئەرەبچىدە ئىسىمنىڭ ئالدىغا «ال» قوشۇلسا، ئۇ ئېنىق نەرسىنى بىلدۈرىدۇ. «ال» بولسا ئاخىرىدا تەنۋىن بولمايدۇ.",[["كِتَابٌ","بىر كىتاب"],["الْكِتَابُ","(شۇ) كىتاب"],["بَيْتٌ ← الْبَيْتُ","بىر ئۆي ← (شۇ) ئۆي"]],[["«(شۇ) ئۆي» قايسى؟","الْبَيْتُ","بَيْتٌ","بَيْتَانِ"],["«بىر قەلەم» قايسى؟","قَلَمٌ","الْقَلَمُ","أَقْلَامٌ"],["«ال» نېمىنى بىلدۈرىدۇ؟","ئېنىقلىق","كۆپلۈك","سوئال"]]],
+["قۇياش ۋە ئاي ھەرپلىرى","«ال» دىن كېيىن قۇياش ھەرپى (ت، ر، س، ش، ن قاتارلىق) كەلسە «ل» ئوقۇلمايدۇ، كېيىنكى ھەرپ قوش ئوقۇلىدۇ. ئاي ھەرپى (ق، ك، ب، م قاتارلىق) كەلسە «ل» ئوقۇلىدۇ.",[["الشَّمْسُ","قۇياش (ئەش-شەمس)"],["الْقَمَرُ","ئاي (ئەل-قەمەر)"],["النُّورُ","نۇر (ئەن-نۇر)"]],[["قايسىسىدا «ل» ئوقۇلمايدۇ؟","الشَّمْسُ","الْقَمَرُ","الْبَابُ"],["«ق» قايسى تۈرگە كىرىدۇ؟","ئاي ھەرپى","قۇياش ھەرپى","سوزۇق تاۋۇش"],["قايسىسىدا «ل» ئوقۇلىدۇ؟","الْكِتَابُ","الرَّجُلُ","السَّمَاءُ"]]],
+["ئەرلىك ۋە ئاياللىق","ئەرەبچىدە ھەر بىر ئىسىم ئەرلىك ياكى ئاياللىق بولىدۇ. ئاخىرىدىكى «ة» كۆپىنچە ئاياللىقنىڭ بەلگىسى.",[["مُعَلِّمٌ / مُعَلِّمَةٌ","ئەر ئوقۇتقۇچى / ئايال ئوقۇتقۇچى"],["طَالِبٌ / طَالِبَةٌ","ئوقۇغۇچى (ئەر / قىز)"],["هَذَا / هَذِهِ","بۇ (ئەرلىك / ئاياللىق)"]],[["«طَالِب» نىڭ ئاياللىقى؟","طَالِبَةٌ","طُلَّابٌ","طَالِبَانِ"],["... مُعَلِّمَةٌ","هَذِهِ","هَذَا","هُوَ"],["قايسىسى ئاياللىق؟","مَدْرَسَةٌ","بَيْتٌ","قَلَمٌ"]]],
+["ئالماشلار","شەخس ئالماشلىرى جۈملىنىڭ بېشىدا ئىشلىتىلىدۇ. «سەن» ۋە «ئۇ» ئەر-ئايالغا قاراپ ئۆزگىرىدۇ.",[["أَنَا","مەن"],["أَنْتَ / أَنْتِ","سەن (ئەر / ئايال)"],["هُوَ / هِيَ","ئۇ (ئەر / ئايال)"],["نَحْنُ","بىز"]],[["«بىز» قايسى؟","نَحْنُ","أَنَا","هُمْ"],["ئايال كىشىگە «سەن»:","أَنْتِ","أَنْتَ","هِيَ"],["«هُوَ» نېمە دېگەنلىك؟","ئۇ (ئەر)","ئۇ (ئايال)","مەن"]]],
+["ئىسىم جۈملە","«ئۇ ئوقۇتقۇچى» دېگەندەك جۈملىدە «دۇر» مەنىسىدىكى پېئىل كېرەك ئەمەس. بىرىنچى سۆز ئىگە (مۇبتەدا)، ئىككىنچىسى خەۋەر.",[["الْبَيْتُ كَبِيرٌ","ئۆي چوڭ"],["أَنَا طَالِبٌ","مەن ئوقۇغۇچى"],["هِيَ طَبِيبَةٌ","ئۇ دوختۇر"]],[["«كىتاب يېڭى» قايسى؟","الْكِتَابُ جَدِيدٌ","كِتَابٌ جَدِيدٌ","الْكِتَابُ الْجَدِيدُ"],["«مەن دوختۇر» قايسى؟","أَنَا طَبِيبٌ","أَنْتَ طَبِيبٌ","هُوَ طَبِيبٌ"],["الْبَابُ ... (ئوچۇق)","مَفْتُوحٌ","الْمَفْتُوحُ","مَفْتُوحَةٌ"]]],
+["سۈپەت","سۈپەت ئىسىمدىن كېيىن كېلىدۇ ۋە ئۇنىڭغا ئەرلىك-ئاياللىق ھەم «ال» دا ماسلىشىدۇ.",[["بَيْتٌ كَبِيرٌ","چوڭ بىر ئۆي"],["مَدْرَسَةٌ كَبِيرَةٌ","چوڭ بىر مەكتەپ"],["الْوَلَدُ الصَّغِيرُ","(شۇ) كىچىك بالا"]],[["«چوڭ مەكتەپ»:","مَدْرَسَةٌ كَبِيرَةٌ","مَدْرَسَةٌ كَبِيرٌ","كَبِيرَةٌ مَدْرَسَةٌ"],["الْقَلَمُ ... «قىزىل قەلەم»","الْأَحْمَرُ","أَحْمَرُ","الْحَمْرَاءُ"],["سۈپەت قەيەردە كېلىدۇ؟","ئىسىمدىن كېيىن","ئىسىمدىن ئاۋۋال","جۈملە بېشىدا"]]],
+["ئىگىلىك قوشۇمچىلىرى","«مېنىڭ، سېنىڭ، ئۇنىڭ» دېگەن مەنە ئىسىمنىڭ ئاخىرىغا قوشۇلىدۇ.",[["كِتَابِي","كىتابىم"],["كِتَابُكَ / كِتَابُكِ","كىتابىڭ (ئەر / ئايال)"],["كِتَابُهُ / كِتَابُهَا","ئۇنىڭ كىتابى (ئەر / ئايال)"]],[["«ئۆيۈم»:","بَيْتِي","بَيْتُكَ","بَيْتُهُ"],["«ئۇنىڭ (ئايال) قەلىمى»:","قَلَمُهَا","قَلَمُهُ","قَلَمِي"],["«اِسْمُكَ» نېمە؟","ئىسمىڭ","ئىسمىم","ئىسمى"]]],
+["ھازىرقى زامان پېئىلى","ھازىرقى زامان پېئىلىنىڭ بېشىدىكى ھەرپ كىمنىڭ قىلىۋاتقانلىقىنى كۆرسىتىدۇ: أ (مەن)، ت (سەن ئەر)، ي (ئۇ ئەر)، ن (بىز).",[["أَكْتُبُ","يازىمەن"],["تَكْتُبُ","يازىسەن"],["يَكْتُبُ","يازىدۇ"],["نَكْتُبُ","يازىمىز"]],[["«ئوقۇيمەن»:","أَقْرَأُ","يَقْرَأُ","نَقْرَأُ"],["«بىز يازىمىز»:","نَكْتُبُ","أَكْتُبُ","تَكْتُبُ"],["«يَذْهَبُ» كىم؟","ئۇ (ئەر)","مەن","بىز"]]]
+],en:[
+["am / is / are","«دۇر» مەنىسىدىكى پېئىل: I بىلەن am، he, she, it بىلەن is، we, you, they بىلەن are.",[["I am a student.","مەن ئوقۇغۇچى."],["She is a doctor.","ئۇ دوختۇر."],["They are friends.","ئۇلار دوست."]],[["He ___ my brother.","is","am","are"],["We ___ happy.","are","is","am"],["I ___ from Kashgar.","am","is","are"]]],
+["a / an / the","a ۋە an «بىر» مەنىسىدە؛ سوزۇق تاۋۇش ئالدىدا an ئىشلىتىلىدۇ. the ئېنىق نەرسىنى كۆرسىتىدۇ.",[["a book","بىر كىتاب"],["an apple","بىر ئالما"],["the sun","قۇياش"]],[["___ egg","an","a","are"],["___ house","a","an","is"],["Close ___ door, please.","the","an","am"]]],
+["كۆپلۈك","كۆپىنچە سۆزگە s قوشۇلىدۇ؛ s, x, ch, sh دىن كېيىن es. بەزى سۆزلەر ئالاھىدە ئۆزگىرىدۇ.",[["book → books","كىتابلار"],["box → boxes","قۇتىلار"],["child → children","بالىلار"]],[["one bus, two ___","buses","buss","bus"],["one man, three ___","men","mans","manes"],["one pen, five ___","pens","penes","pen"]]],
+["ھازىرقى ئادەتتىكى زامان","ئادەت ۋە داۋاملىق ئىشلار ئۈچۈن. he, she, it بىلەن پېئىلغا s قوشۇلىدۇ.",[["I work every day.","مەن ھەر كۈنى ئىشلەيمەن."],["He works here.","ئۇ بۇ يەردە ئىشلەيدۇ."],["She goes to school.","ئۇ مەكتەپكە بارىدۇ."]],[["She ___ tea.","drinks","drink","drinking"],["They ___ English.","speak","speaks","speaking"],["My father ___ early.","gets up","get up","getting up"]]],
+["ھازىر بولۇۋاتقان زامان","ھازىر قىلىۋاتقان ئىش: am / is / are + پېئىل + ing.",[["I am reading.","مەن ئوقۇۋاتىمەن."],["She is cooking.","ئۇ تاماق ئېتىۋاتىدۇ."],["We are learning.","بىز ئۆگىنىۋاتىمىز."]],[["He is ___ now.","sleeping","sleep","sleeps"],["They ___ playing.","are","is","am"],["I am ___ a letter.","writing","write","wrote"]]],
+["ئۆتكەن زامان","قائىدىلىك پېئىللارغا ed قوشۇلىدۇ. كۆپ ئىشلىتىلىدىغان بەزى پېئىللار ئالاھىدە ئۆزگىرىدۇ.",[["I worked yesterday.","مەن تۈنۈگۈن ئىشلىدىم."],["go → went","باردى"],["see → saw","كۆردى"]],[["Yesterday I ___ to the market.","went","go","goes"],["She ___ TV last night.","watched","watch","watches"],["We ___ him on Monday.","saw","see","seeing"]]],
+["سوئال ۋە ئىنكار","ئادەتتىكى زاماندا do / does ياردەمچى بولىدۇ. he, she, it بىلەن does، ئاندىن پېئىلغا s قوشۇلمايدۇ.",[["Do you speak Arabic?","ئەرەبچە سۆزلەمسىز؟"],["Does he know?","ئۇ بىلەمدۇ؟"],["I do not understand.","مەن چۈشەنمىدىم."]],[["___ she like milk?","Does","Do","Is"],["I ___ not know.","do","does","am"],["Does he ___ here?","live","lives","living"]]],
+["in / on / at","ئورۇن ۋە ۋاقىت سۆزلىرى: in (ئىچىدە، ئاي، يىل)، on (ئۈستىدە، كۈن)، at (نۇقتا، سائەت).",[["in the room","ئۆينىڭ ئىچىدە"],["on the table","ئۈستەلنىڭ ئۈستىدە"],["at seven o'clock","سائەت يەتتىدە"]],[["The book is ___ the table.","on","in","at"],["I get up ___ six o'clock.","at","on","in"],["My birthday is ___ May.","in","on","at"]]]
+]};
+/* ===== uni: review, grammar, exam, backup ===== */
+let UP=null;
+const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dayNo=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)};
+function srsMark(id,ok){
+ const s=jget("muallim_srs",{}),t=dayNo(),o=s[id];
+ if(!ok)s[id]=[0,t];
+ else if(!o||o[1]<=t){const b=Math.min((o?o[0]:0)+1,5);s[id]=[b,t+[0,1,3,7,16,35][b]]}
+ jset("muallim_srs",s);
+}
+function srsDue(){
+ const s=jget("muallim_srs",{}),t=dayNo(),due=Object.keys(s).filter(k=>s[k][1]<=t).sort((a,b)=>s[a][0]-s[b][0]);
+ for(const c of ["ar","en"])L.forEach((l,i)=>{if(done[(c==="ar"?"":"en")+i]!=null)l[1].forEach((w,k)=>{const id=c+":"+i+":"+k;if(!s[id])due.push(id)})});
+ return due.map(x=>{const [c,i,k]=x.split(":");return {c,i:+i,k:+k}}).filter(x=>L[x.i]&&L[x.i][1][x.k]);
+}
+const fw=(c,w)=>c==="ar"?vowel(w[0]):w[2];
+/* one multiple-choice run used by review and exam */
+function run(items,title,back,after){
+ let n=0,good=0;
+ (function ask(){
+  if(n===items.length)return after(good,items.length);
+  const {c,i,k}=items[n],all=L[i][1],w=all[k],rev=n%2===1;C=c;
+  const show=o=>rev?fw(c,o):o[1];
+  const opts=mix([w,...mix(all.filter(x=>x!==w&&x[1]!==w[1]&&fw(c,x)!==fw(c,w))).slice(0,3)]);
+  el(`<div class="top sub"><button class="alt" id="back">✕</button><progress value="${n}" max="${items.length}"></progress><b>${n+1}/${items.length}</b></div>
+  <div class="card center"><h3>${title}</h3>${rev?`<h2>${w[1]}</h2>`:`<p class="ar" dir="auto">${fw(c,w)}</p><button id="say" class="alt">🔊</button>`}</div>
+  ${opts.map((o,j)=>`<button class="alt opt" id="o${j}" dir="auto">${show(o)}</button>`).join("")}<div id="result" hidden></div>`);
+  UP=back;on("back",back);if(!rev)on("say",()=>play(c+i+"_"+k));
+  let used=false;
+  opts.forEach((o,j)=>on("o"+j,()=>{
+   if(used)return;used=true;const ok=o===w;if(ok)good++;
+   document.getElementById("o"+opts.indexOf(w)).classList.add("ok");if(!ok)document.getElementById("o"+j).classList.add("no");
+   mark(i,k,ok);
+   const r=document.getElementById("result");r.hidden=false;r.className=ok?"good":"bad";embedded(ok?"v_ok":"v_no");
+   r.innerHTML=`<b>${ok?"✅ "+praise():"❌ توغرا جاۋاب: "+show(w)}</b><p><button id="cont">داۋاملاشتۇرۇش</button></p>`;
+   on("cont",()=>{n++;ask()});r.scrollIntoView({block:"end"});
+  }));
+ })();
+}
+const page=(html,back)=>{el(`<div class="sub">${html}</div>`);UP=back;nav("home")};
+const head=(t,p)=>`<div class="card center"><h2>${t}</h2><p class="mut">${p}</p></div>`;
+function smart(){
+ if(!acc)return needAccount();
+ const due=srsDue();
+ if(!due.length){page(head("🧠 ئەقلىي تەكرارلاش","بۈگۈن تەكرارلايدىغان سۆز قالمىدى. دەرس ئۆگەنگەنسېرى سۆزلەر بۇ يەرگە كېلىدۇ.")+`<p class="center"><button id="ok">بولىدۇ</button></p>`,portal);on("ok",portal);return}
+ run(due.slice(0,15),"🧠 ئەقلىي تەكرارلاش",portal,(g,t)=>{
+  if(g){xp+=g*5;earn(g*5);jset("muallim_xp",xp)}
+  page(head("🎉 تەكرارلاش تاماملاندى",`${t} سوئالدىن ${g} نى توغرا تاپتىڭىز. قالغىنى: ${srsDue().length}`)+`<p class="center"><button id="ok">بولىدۇ</button></p>`,portal);on("ok",portal);
+ });
+}
+/* exams */
+const PASS=.8;
+function exams(){
+ if(!acc)return needAccount();
+ const cert=jget("muallim_cert",{});
+ const btn=(c,j)=>{const x=cert[c+j];return `<button class="alt opt" id="x${c}${j}">${LV[j][0]} ${LV[j][1]} — ${c==="ar"?"ئەرەبچە":"ئىنگلىزچە"}${x?` 🎓 ${x[0]}%`:""}</button>`};
+ page(head("🎓 سەۋىيە سىنىقى","25 سوئال. 80% ۋە ئۇنىڭدىن يۇقىرى نەتىجىگە ئەپ گۇۋاھنامىسى بېرىلىدۇ.")+["ar","en"].map(c=>LV.map((l,j)=>btn(c,j)).join("")).join(""),portal);
+ for(const c of ["ar","en"])LV.forEach((l,j)=>on("x"+c+j,()=>{
+  const pool=l[2].flatMap(i=>L[i][1].map((w,k)=>({c,i,k})));
+  run(mix(pool).slice(0,25),"🎓 "+l[1]+" سىنىقى",exams,(g,t)=>{
+   const p=Math.round(g/t*100),ok=g/t>=PASS;
+   if(ok){const all=jget("muallim_cert",{}),old=all[c+j];if(!old||p>=old[0]){const d=new Date();all[c+j]=[p,d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")];jset("muallim_cert",all)}}
+   page(head(ok?"🏆 ئۆتتىڭىز!":"💪 يەنە تىرىشىڭ",`${t} سوئالدىن ${g} توغرا — ${p}%`)+(ok?`<p class="center"><button id="cr">🎓 گۇۋاھنامىنى كۆرۈش</button></p>`:"")+`<p class="center"><button class="alt" id="ok">ئارقىغا</button></p>`,exams);
+   on("ok",exams);if(ok){on("cr",()=>certificate(c,j));embedded("v_done")}
+  });
+ }));
+}
+function certificate(c,j){
+ const x=jget("muallim_cert",{})[c+j],cv=document.createElement("canvas");cv.width=1200;cv.height=850;
+ const g=cv.getContext("2d");
+ g.fillStyle="#0a1747";g.fillRect(0,0,1200,850);
+ g.strokeStyle="#f4c542";g.lineWidth=8;g.strokeRect(30,30,1140,790);g.lineWidth=2;g.strokeRect(48,48,1104,754);
+ const col=["#d61f4c","#fbbf24","#0f9f6e","#6d28d9","#f97316","#0891b2"];
+ for(let i=0;i<34;i++){g.fillStyle=col[i%6];for(const y of [80,770]){const X=90+i*31;g.beginPath();g.moveTo(X,y-14);g.lineTo(X+14,y);g.lineTo(X,y+14);g.lineTo(X-14,y);g.fill()}}
+ g.textAlign="center";g.direction="rtl";
+ const t=(s,y,size,color,w="")=>{g.fillStyle=color;g.font=`${w} ${size}px "UKIJ Tuz","Noto Naskh Arabic",Tahoma,sans-serif`;g.fillText(s,600,y,1040)};
+ t("مۇئەللىم · Muallim",175,44,"#ffe08a");
+ t("گۇۋاھنامە",285,92,"#f4c542","bold");
+ t(user,405,66,"#ffffff","bold");
+ t(`${c==="ar"?"ئەرەب":"ئىنگلىز"} تىلى «${LV[j][1]}» سەۋىيە سىنىقىدىن ئۆتتى`,500,40,"#ffffff");
+ t(`نەتىجە: ${x[0]}%`,575,40,"#ffe08a");
+ t(x[1],640,32,"#c7d2fe");
+ t("بۇ Muallim ئەپىنىڭ ئىچكى سىنىقى، رەسمىي ئىلمىي ئۇنۋان ئەمەس",715,24,"#c7d2fe");
+ const url=cv.toDataURL("image/png");
+ page(`<img class="cert" src="${url}" alt="گۇۋاھنامە"><p class="center"><a class="dl" download="muallim-certificate.png" href="${url}">📥 ساقلاش</a></p><p class="center"><button class="alt" id="ok">ئارقىغا</button></p>`,exams);
+ on("ok",exams);
+}
+/* grammar */
+function grammar(){
+ if(!acc)return needAccount();
+ const c=C==="en"?"en":"ar",seen=jget("muallim_gram",{});
+ page(head("📘 گرامماتىكا","قىسقا چۈشەندۈرۈش، مىسال ۋە كىچىك مەشىق")+`<div class="row"><button id="gar" class="${c==="ar"?"":"alt"}">ئەرەبچە</button><button id="gen" class="${c==="en"?"":"alt"}">ئىنگلىزچە</button></div>`+GR[c].map((x,n)=>`<button class="alt opt" id="g${n}">${seen[c+n]?"✅":"📖"} ${n+1}. ${x[0]}</button>`).join(""),portal);
+ on("gar",()=>{C="ar";grammar()});on("gen",()=>{C="en";grammar()});
+ GR[c].forEach((x,n)=>on("g"+n,()=>gpage(c,n)));
+}
+function gpage(c,n){
+ const [title,text,ex,qs]=GR[c][n],dir=c==="ar"?"rtl":"ltr";
+ page(head(title,"")+`<div class="card"><p>${text}</p></div><div class="card">${ex.map(e=>`<p class="gex"><b dir="${dir}">${e[0]}</b><span>${e[1]}</span></p>`).join("")}</div><p class="center"><button id="go">✏️ مەشىق</button> <button class="alt" id="ok">ئارقىغا</button></p>`,grammar);
+ on("ok",grammar);
+ on("go",()=>{let k=0,good=0;(function ask(){
+  if(k===qs.length){const s=jget("muallim_gram",{});if(good===qs.length){s[c+n]=1;jset("muallim_gram",s)}
+   page(head(good===qs.length?"🌟 ھەممىسى توغرا!":"💪 قايتا سىناڭ",`${qs.length} سوئالدىن ${good} توغرا`)+`<p class="center"><button id="ok">بولىدۇ</button></p>`,grammar);on("ok",grammar);return}
+  const [q,right,...wrong]=qs[k],opts=mix([right,...wrong]);
+  page(head("✏️ مەشىق",q)+opts.map((o,j)=>`<button class="alt opt" id="o${j}" dir="auto">${o}</button>`).join("")+`<div id="result" hidden></div>`,()=>gpage(c,n));
+  let used=false;opts.forEach((o,j)=>on("o"+j,()=>{if(used)return;used=true;const ok=o===right;if(ok)good++;
+   document.getElementById("o"+opts.indexOf(right)).classList.add("ok");if(!ok)document.getElementById("o"+j).classList.add("no");
+   const r=document.getElementById("result");r.hidden=false;r.className=ok?"good":"bad";embedded(ok?"v_ok":"v_no");
+   r.innerHTML=`<p><button id="cont">داۋاملاشتۇرۇش</button></p>`;on("cont",()=>{k++;ask()});r.scrollIntoView({block:"end"})}));
+ })()});
+}
+/* backup */
+const BK=["muallim","muallim_xp","muallim_day","muallim_hist","muallim_wrong","muallim_bag","muallim_av","muallim_srs","muallim_cert","muallim_gram"];
+const pack=()=>JSON.stringify({app:"muallim",data:Object.fromEntries(BK.map(k=>[k,localStorage.getItem(k)]).filter(x=>x[1]!=null))});
+function unpack(text){
+ let o;try{o=JSON.parse(text)}catch(e){}
+ if(!o||o.app!=="muallim"||!o.data)return alert("بۇ زاپاس ھۆججەت ئەمەس");
+ if(!confirm("ھازىرقى نەتىجە زاپاستىكى نەتىجىگە ئالمىشىدۇ. داۋاملاشتۇرامسىز؟"))return;
+ BK.forEach(k=>{if(typeof o.data[k]==="string")localStorage.setItem(k,o.data[k])});
+ location.reload();
+}
+function backup(){
+ page(head("💾 نەتىجىنى ساقلاش","ھۆججەتنى ساقلاپ قويۇڭ. ئەپ ئۆچۈپ كەتسە شۇنىڭدىن قايتۇرىسىز. پارول ھۆججەتكە يېزىلمايدۇ.")+
+ `<div class="card center"><p><a class="dl" download="muallim-backup.json" href="data:application/json;charset=utf-8,${encodeURIComponent(pack())}">📥 ھۆججەت قىلىپ ساقلاش</a></p><p><button class="alt" id="cp">📋 كود قىلىپ كۆچۈرۈش</button></p></div>
+ <div class="card center"><h3>قايتۇرۇش</h3><label class="pick">📂 زاپاس ھۆججەتنى تاللاڭ<input type="file" id="bf" hidden></label><textarea id="bt" class="field" rows="3" dir="ltr" placeholder="ياكى كودنى بۇ يەرگە چاپلاڭ"></textarea><p><button id="rs">♻️ قايتۇرۇش</button></p></div><p class="mut center" id="bn"></p>`,profile);
+ on("cp",()=>navigator.clipboard.writeText(pack()).then(()=>document.getElementById("bn").textContent="كۆچۈرۈلدى ✅ ئۇنى «ساقلانغان ئۇچۇرلار»غا چاپلاپ قويۇڭ",()=>document.getElementById("bn").textContent="كۆچۈرگىلى بولمىدى، ھۆججەت قىلىپ ساقلاڭ"));
+ document.getElementById("bf").onchange=e=>{const f=e.target.files[0];if(f)f.text().then(unpack)};
+ on("rs",()=>unpack(document.getElementById("bt").value.trim()));
+}
 const CUL=[["muqam", "t4", "ئون ئىككى مۇقام", "ساز، ناخشا ۋە ئۇسسۇلنىڭ گۈلتاجى. يۇنېسكو 2005-يىلى ئىنسانىيەت مىراسى سۈپىتىدە ئېلان قىلغان.", [["ئون ئىككى مۇقام", "راك، چەببىيات، سىگاھ، چارىگاھ، پەنجىگاھ، ئۆزھال، ئەجەم، ئۇششاق، بايات، ناۋا، مۇشاۋىرەك، ئىراق."], ["ئۈچ قىسىم", "ھەر بىر مۇقام چوڭ نەغمە، داستان ۋە مەشرەپتىن تۈزۈلىدۇ."], ["ئاماننىساخان", "مۇقاملارنى توپلاش ۋە رەتلەشكە زور تۆھپە قوشقان دەپ تەرىپلىنىدۇ."]]], ["saz", "dap", "چالغۇلار", "دۇتار، تەمبۇر، راۋاپ، داپ...", [["دۇتار", "ئىككى تارلىق، ئۇيغۇر ئائىلىلىرىدە ئەڭ سۆيۈلىدىغان ساز."], ["تەمبۇر", "ئۇزۇن ساپلىق، ياڭراق ئاۋازلىق تارىلىق ساز."], ["راۋاپ", "جۇشقۇن ئاھاڭلارغا ماس كېلىدىغان چېكىپ چالىدىغان ساز."], ["داپ", "مەشرەپ ۋە مۇقامنىڭ رىتىمىنى باشقۇرىدۇ."], ["غىجەك", "كامان بىلەن چالىدىغان، مۇڭلۇق ئاۋازلىق ساز."], ["سۇناي ۋە ناغرا", "توي-تۆكۈن ۋە ھېيت-ئايەملەردە ياڭرايدۇ."]]], ["meshrep", "t1", "مەشرەپ", "ناخشا، ئۇسسۇل، چاقچاق ۋە ئەدەپ تەربىيەسى. 2010-يىلى يۇنېسكونىڭ جىددىي قوغداش تىزىملىكىگە كىرگەن.", [["يىگىت بېشى", "مەشرەپنىڭ تەرتىپىنى باشقۇرىدىغان ھۆرمەتلىك كىشى."], ["چاقچاق", "ئەقىل ۋە يۇمۇرغا تايانغان قىزىقارلىق سۆز ئويۇنى."], ["ئۇسسۇل", "سەنەم قاتارلىق ئۇسسۇللارغا چوڭ-كىچىك ھەممە قاتنىشىدۇ."], ["تەربىيە", "ئەدەپ-قائىدىگە خىلاپلىق قىلغانلارغا قىزىقارلىق «جازا» بېرىلىدۇ."]]], ["taam", "nan", "داستىخان", "پولو، لەغمەن، مانتا، سامسا...", [["پولو", "گۈرۈچ، گۆش ۋە سەۋزە بىلەن دەملىنىدىغان، توي-مەرىكىنىڭ تۆر تائامى."], ["لەغمەن", "قولدا سوزۇلغان ئۈگرە ۋە مەزىلىك سەي."], ["مانتا", "ھوردا پىشۇرۇلغان گۆشلۈك تائام."], ["سامسا", "تونۇردا پىشىدىغان قاتلىما خېمىرلىق گۆشلۈك يېمەكلىك."], ["كاۋاپ", "چوغدا پىشۇرۇلغان، زىرە ۋە قىزىلمۇچ سېپىلگەن."], ["نان ۋە چاي", "داستىخاننىڭ بېشى. نان ئالاھىدە ھۆرمەتلىنىدۇ."]]], ["huner", "t2", "قول ھۈنەر", "ئەتلەس، دوپپا، گىلەم، ئويمىچىلىق...", [["ئەتلەس", "خوتەن ئەتلىسى يىپەك يىپنى بوغۇپ بوياش ئۇسۇلى بىلەن توقۇلىدۇ."], ["دوپپا", "بادام دوپپا ئەڭ تونۇلغان نۇسخىلارنىڭ بىرى."], ["خوتەن گىلىمى", "قولدا توقۇلغان، ئانار نۇسخىسى بىلەن مەشھۇر."], ["يېڭىسار پىچىقى", "نەقىشلىك ساپى ۋە نەپىس ياسىلىشى بىلەن داڭلىق."], ["ئويمىچىلىق", "ياغاچ ۋە گەج ئويمىلىرى ئۆي، پېشايۋان ۋە مەسچىتلەرنى بېزەيدۇ."], ["قاشتېشى", "خوتەن قاشتېشى قەدىمدىن ئەتىۋارلىنىدۇ."]]], ["urp", "ay", "ھېيت ۋە ئۆرپ-ئادەت", "ھېيتلار، نورۇز، مېھماندوستلۇق.", [["روزا ھېيت ۋە قۇربان ھېيت", "يوقلىشىش، ھېيتلىق داستىخان ۋە خۇشاللىق كۈنلىرى."], ["نورۇز", "باھارنى قارشى ئېلىش بايرىمى."], ["مېھماندوستلۇق", "مېھمان تۆرگە باشلىنىپ، ئالدىغا داستىخان سېلىنىدۇ."], ["سالام", "قولنى كۆكسىگە قويۇپ «ئەسسالامۇ ئەلەيكۇم» دېيىش."]]], ["mir", "kitab", "تارىخىي مىراس", "دىۋان، قۇتادغۇ بىلىك، ھېيتگاھ، كارىز.", [["دىۋانۇ لۇغاتىت تۈرك", "مەھمۇد قەشقىرى 11-ئەسىردە يازغان قامۇس."], ["قۇتادغۇ بىلىك", "يۈسۈپ خاس ھاجىپ 1069-يىلى تاماملىغان داستان."], ["ھېيتگاھ جامەسى", "قەشقەر مەركىزىدىكى مەشھۇر چوڭ مەسچىت."], ["كارىز", "تۇرپاندا تاغ سۈيىنى يەر ئاستىدىن ئېتىزغا ئېلىپ كېلىدىغان قەدىمىي قۇرۇلۇش."]]]];
 const cimg=k=>`<img class="cico" alt="" src="${window.UIC[k]}">`;
 function culture(){
@@ -512,6 +660,7 @@ function offline(){
 }
 const wrongs=()=>{try{return JSON.parse(localStorage.getItem("muallim_wrong"))||[]}catch(e){return []}};
 function mark(i,k,ok){
+ srsMark((C==="ar"?"ar":"en")+":"+i+":"+k,ok);
  const id=(C==="ar"?"ar":"en")+":"+i+":"+k,l=wrongs().filter(x=>x!==id);
  if(!ok)l.push(id);
  try{localStorage.setItem("muallim_wrong",JSON.stringify(l))}catch(e){}
@@ -588,6 +737,7 @@ function portal(){
  <p class="center"><button class="alt" id="quit">👋 ئەپتىن چىقىش</button></p>
  <div class="duo"><div class="card"><span>🔥</span><div><b>${streak()} كۈن</b><small>داۋامچانلىق</small></div></div><div class="card"><span>⭐</span><div><b>${xp} XP</b><small>تەجرىبە نومۇرى</small></div></div></div>
  <div class="card goal"><div><b>🎯 بۈگۈنكى نىشان</b><small>${t} / ${GOAL} XP</small><progress class="gold" value="${t}" max="${GOAL}"></progress></div><span>${t>=GOAL?"🎉":"🎁"}</span></div>
+ <div class="uni"><button class="alt" id="u1">🧠<b>ئەقلىي تەكرارلاش</b></button><button class="alt" id="u2">📘<b>گرامماتىكا</b></button><button class="alt" id="u3">🎓<b>سىناق ۋە گۇۋاھنامە</b></button></div>
  <div class="tiles"><button class="alt" id="t1">🎙️<br>سۆھبەت</button><button class="alt" id="t2">🌙<br>مەدەنىيەت</button><button class="alt" id="t3">📊<br>ستاتىستىكا</button><button class="alt" id="t4">📥<br>تورسىز</button></div>
  <button class="alt wide" id="rv">🔁 خاتالارنى تەكرارلاش (${wrongs().length})</button>
  <button class="lang" id="goar"><span class="ic"><img class="fl" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2090%2060%22%3E%3Crect%20width%3D%2290%22%20height%3D%2220%22%20fill%3D%22%23007a3d%22/%3E%3Crect%20y%3D%2220%22%20width%3D%2290%22%20height%3D%2220%22%20fill%3D%22%23fff%22/%3E%3Crect%20y%3D%2240%22%20width%3D%2290%22%20height%3D%2220%22%20fill%3D%22%23000%22/%3E%3Cpolygon%20fill%3D%22%23ce1126%22%20points%3D%2223.0%2C22.0%2024.8%2C27.5%2030.6%2C27.5%2025.9%2C30.9%2027.7%2C36.5%2023.0%2C33.1%2018.3%2C36.5%2020.1%2C30.9%2015.4%2C27.5%2021.2%2C27.5%22/%3E%3Cpolygon%20fill%3D%22%23ce1126%22%20points%3D%2245.0%2C22.0%2046.8%2C27.5%2052.6%2C27.5%2047.9%2C30.9%2049.7%2C36.5%2045.0%2C33.1%2040.3%2C36.5%2042.1%2C30.9%2037.4%2C27.5%2043.2%2C27.5%22/%3E%3Cpolygon%20fill%3D%22%23ce1126%22%20points%3D%2267.0%2C22.0%2068.8%2C27.5%2074.6%2C27.5%2069.9%2C30.9%2071.7%2C36.5%2067.0%2C33.1%2062.3%2C36.5%2064.1%2C30.9%2059.4%2C27.5%2065.2%2C27.5%22/%3E%3C/svg%3E" alt="سۈرىيە"></span><b>ئەرەب تىلى<small>${a} / ${L.length} دەرس</small></b><i>باشلاش ←</i></button>
@@ -597,7 +747,7 @@ function portal(){
  document.getElementById("hello").textContent="ئەسسالامۇ ئەلەيكۇم، "+user+"!";
  const course=c=>{C=c;opened={};home()};
  on("goar",()=>course("ar"));on("goen",()=>course("en"));on("qles",()=>course(C));
- on("me",profile);on("quit",bye);on("t1",chats);on("t2",culture);on("t3",stats);on("t4",offline);on("rv",review);on("qme",profile);on("qwin",profile);on("pv",proverb);on("qwords",words);
+ on("me",profile);on("quit",bye);on("u1",smart);on("u2",grammar);on("u3",exams);on("t1",chats);on("t2",culture);on("t3",stats);on("t4",offline);on("rv",review);on("qme",profile);on("qwin",profile);on("pv",proverb);on("qwords",words);
  on("qlis",()=>{const d=L.map((_,i)=>i).filter(i=>done[key(i)]!=null);quiz(d.length?any(d):0,"listen")});
  nav("home");
 }
@@ -878,6 +1028,7 @@ new MutationObserver(decorate).observe(document.getElementById("app"),{childList
 decorate();
 acc?lock():welcome();
 const depth=()=>{
+  if(document.querySelector("#app .sub"))return 2;
   if(document.querySelector("#app #cudetail"))return 2;
   if(document.querySelector("#app #byemsg"))return 0;
  if(document.querySelector("#app .bubble, #app .study, #app .top, #app #again, #app .match"))return 2;
@@ -897,7 +1048,7 @@ window.addEventListener("popstate",()=>{
  if(depth()<=at())return;
  player.pause();window.speechSynthesis?.cancel();
  const sheet=document.querySelector("#sheet:not([hidden])");
- if(document.querySelector("#app #cudetail"))culture();else if(document.querySelector("#app .bubble"))chats();
+ if(document.querySelector("#app .sub"))UP();else if(document.querySelector("#app #cudetail"))culture();else if(document.querySelector("#app .bubble"))chats();
  else if(depth()===2)/🔁/.test(document.querySelector("#app h3")?.textContent)?portal():home();
  else if(sheet)sheet.hidden=true;
  else if(document.querySelector("#app #bk")&&!acc&&document.querySelector("#app #pw2"))welcome();
@@ -939,5 +1090,14 @@ const dress=()=>{
 };
 window.UIC=Object.assign({},I,{"dap": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffe9a3%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8901a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22%23a85a1c%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22%23fbeccb%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%280%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%2830%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%2860%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%2890%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28120%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28150%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28180%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28210%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28240%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28270%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28300%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228.5%22%20r%3D%221.8%22%20fill%3D%22%237a3d10%22%20transform%3D%22rotate%28330%2032%2032%29%22/%3E%3Cpath%20d%3D%22M32%2020l3.5%208.5L44%2032l-8.5%203.5L32%2044l-3.5-8.5L20%2032l8.5-3.5z%22%20fill%3D%22%230f766e%22/%3E%3C/svg%3E", "nan": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffe9a3%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8901a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22%23d98b2b%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2217%22%20fill%3D%22%23f2bd5c%22/%3E%3Cg%20fill%3D%22%239a5312%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.5%22%20transform%3D%22rotate%280%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.5%22%20transform%3D%22rotate%2860%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.5%22%20transform%3D%22rotate%28120%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.5%22%20transform%3D%22rotate%28180%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.5%22%20transform%3D%22rotate%28240%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.5%22%20transform%3D%22rotate%28300%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%280%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%2830%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%2860%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%2890%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28120%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28150%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28180%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28210%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28240%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28270%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28300%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2221%22%20r%3D%221.5%22%20transform%3D%22rotate%28330%2032%2032%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%222%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff4d0%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%280%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%2845%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%2890%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%28135%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%28180%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%28225%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%28270%2032%2032%29%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2210%22%20rx%3D%221.2%22%20ry%3D%222.4%22%20transform%3D%22rotate%28315%2032%2032%29%22/%3E%3C/g%3E%3C/svg%3E", "ay": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffe9a3%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8901a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M40%207a26%2026%200%201%200%2017%2036A22%2022%200%200%201%2040%207z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M45%2020l3%207%207%20.6-5.4%204.600%201.7%207-6.3-3.800-6.3%203.8%201.7-7-5.4-4.6%207-.6z%22%20fill%3D%22%23fff4d0%22/%3E%3C/svg%3E", "kitab": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffe9a3%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8901a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M5%2015q14-6%2027%203%2013-9%2027-3v36q-14-5-27%203-13-8-27-3z%22%20fill%3D%22%23fbeccb%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M32%2018v36%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.500%22/%3E%3Cpath%20d%3D%22M11%2024q8-2%2015%202M11%2032q8-2%2015%202M11%2040q8-2%2015%202M38%2026q7-4%2015-2M38%2034q7-4%2015-2M38%2042q7-4%2015-2%22%20stroke%3D%22%238a5a1c%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"});new MutationObserver(dress).observe(app,{childList:true,subtree:true});dress()})();
 </script>
+<style>
+.uni{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+#app .uni button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:1.6rem;padding:14px 4px;border-radius:22px;background:linear-gradient(#17408a,#0a1747);border-top:2px solid #f4c542;color:#fff}
+.uni b{font-size:.78rem;line-height:1.5}
+.cert{width:100%;border-radius:14px;display:block;box-shadow:0 0 24px #f4c54255}
+.dl{display:inline-block;padding:12px 22px;border-radius:14px;background:linear-gradient(#ffe9a3,#c8901a);color:#1c1200;font-weight:700;text-decoration:none}
+.gex{display:flex;flex-direction:column;border-bottom:1px solid #ffffff22;padding-bottom:8px;text-align:center}.gex b{font-size:1.5rem}
+textarea.field{width:100%;margin-top:10px;border-radius:12px;padding:10px}
+</style>
 </body>
 </html>
